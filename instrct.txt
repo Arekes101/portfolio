@@ -1,0 +1,33 @@
+these are the themes of the website 
+#D7C1B3 > background should be this 
+
+other text should from these 
+#972628 
+#171615
+#fff6f2
+
+the website should use these tech stack 
+
+vite
+react 
+react three fiber 
+gsap 
+tailwindcss
+javascript
+html
+css
+
+i want the website to have fluid animation that looks modern and seemless 
+
+
+now i want to build a portfolio website and i am doing it in stages and as stage one 
+i would want three page first will be the hero page secod will be about me and third will be contact
+the hero page should be of background color #D7C1B3 and should show my name using the font{<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&family=Notable&display=swap" rel="stylesheet">} this my name (ADITHYAN K R),it should take most of the page space and on the right i will have a anikated something like a mouse tracking animatin but for now just an image (image.jpeg),on top of the page i will have the about me and contact link it should not have any border it should just integreate with the background and thats the hero page and as we scroll down the next page will be about me right now just have a card on the right and some text on the right the text inside the card iw ill add later then at last page i will have my contact do something sommooth and creative for that thast it 
+
+now animation 
+when i land on the page the page should be #171615 this color and as i scroll i need a pin down animation where a i want a line wipe animation that ease out ,it shoudl start from middle and kind of open out ward use all teh color palet each color palet should have a differnt line wipe so like as we scroll like three line wipes will like open up the webite let the line wipe open up in differnt direction also the it should open up to a blacnk backgorund with #D7C1B3 this color with the animation asset that i will do later so right now just a png that i will upload this again as i scroll this should animate in plac and place it self to the right and then my name will animate in and that the hero page all this should be in place like it should be scroll trigreeed animation and after that only the scroll will actually scroll to net page and all 
+very important add beautiull smooth animation inn the rest of page impress me use onlune refernce also dont use borders in any thing i want it to be as integreated as possible 
+
+ 
