@@ -1,40 +1,38 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
-  --color-brand-bg: #D7C1B3;
-  --color-brand-red: #972628;
-  --color-brand-dark: #171615;
-  --color-brand-light: #fff6f2;
-  
-  --font-archivo: "Archivo Black", sans-serif;
-  --font-bodoni: "Bodoni Moda", serif;
-  --font-google-sans: "Google Sans Code", monospace;
-  --font-notable: "Notable", sans-serif;
+  --color-sand: #d7c1b3;
+  --color-brick: #972628;
+  --color-ink: #171615;
+  --color-paper: #fff6f2;
+  --font-display: 'Notable', Impact, sans-serif;
+  --font-body: 'Bodoni Moda', Georgia, serif;
+  --font-label: 'Google Sans Code', ui-monospace, monospace;
 }
 
-:root {
-  background-color: var(--color-brand-dark);
-  color: var(--color-brand-light);
-  overflow-x: hidden;
+@layer base {
+  html {
+    background: var(--color-ink);
+    scrollbar-color: var(--color-brick) var(--color-ink);
+  }
+  body {
+    overflow-x: hidden;
+    background: var(--color-sand);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 500;
+  }
+  section {
+    scroll-margin-top: 3.5rem;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
 }
 
-/* Hide scrollbar for Chrome, Safari and Opera */
-::-webkit-scrollbar {
-  display: none;
-}
-
-/* Hide scrollbar for IE, Edge and Firefox */
-html {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  font-family: var(--font-bodoni);
-}
-
-canvas {
-  touch-action: none;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

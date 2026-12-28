@@ -1,16 +1,40 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My personal site, live at **[portfolio-beta-neon-51.vercel.app](https://portfolio-beta-neon-51.vercel.app)**.
 
-Currently, two official plugins are available:
+![Portfolio home page](docs/home.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+It opens with a scroll-driven colour wipe, then shows selected projects, background and contact links.
 
-## React Compiler
+## Built with
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React, Vite, Tailwind CSS, GSAP ScrollTrigger for the intro, and React Three Fiber for the portrait that turns toward the pointer.
 
-## Expanding the ESLint configuration
+- The 3D portrait loads separately, and only on devices with a mouse and WebGL. Others get a plain image.
+- The intro is skipped when the system asks for reduced motion.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+Needs Node.js 22.12 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm run lint` | Run ESLint |
+
+With Docker:
+
+```bash
+docker build -t portfolio .
+docker run -p 8080:80 portfolio
+```
+
+## Edit the content
+
+All text, projects and links are in [`src/content.js`](src/content.js).
