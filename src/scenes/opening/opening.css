@@ -1,5 +1,6 @@
 .opening .stage {
   background: var(--sand);
+  container-type: inline-size; /* so that cqw is the width without the scrollbar */
 }
 
 .opening-view {
@@ -8,7 +9,7 @@
 }
 
 .name {
-  --letters: min(14.42vw, 36svh);
+  --letters: min(14.42cqw, 36svh);
   font-family: var(--display);
   font-size: var(--letters);
   font-weight: 400;
@@ -100,7 +101,7 @@
 
 @media (max-aspect-ratio: 1) {
   .name {
-    --letters: min(21.2vw, 19svh);
+    --letters: min(21.2cqw, 19svh);
   }
 
   .first-name {
@@ -118,7 +119,7 @@
 
 @media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
   .name {
-    --letters: min(14.42vw, 28svh);
+    --letters: min(14.42cqw, 28svh);
   }
 
   .opening-view {
@@ -135,7 +136,7 @@
 
 @media (not ((prefers-reduced-motion: no-preference) and (min-height: 480px))) and (max-aspect-ratio: 1) {
   .name {
-    --letters: min(21.2vw, 19svh);
+    --letters: min(21.2cqw, 19svh);
   }
 
   .opening-text {

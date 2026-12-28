@@ -32,6 +32,15 @@
   font-family: var(--display);
 }
 
+/* The scrollbar is light or dark like the scene. */
+html {
+  scrollbar-color: var(--red) var(--sand);
+}
+
+html:has(.menu[data-tone='dark']) {
+  scrollbar-color: var(--red) var(--ink);
+}
+
 /* The project list scrolls under the menu. */
 .menu[data-tone='list'] {
   background: var(--sand);
