@@ -38,3 +38,7 @@ docker run -p 8080:80 portfolio
 ## Edit the content
 
 All text, projects and links are in [`src/content.js`](src/content.js).
+
+## License
+
+The code is under the [MIT](LICENSE) license. The portrait and the text about me are not.
