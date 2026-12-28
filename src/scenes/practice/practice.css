@@ -1,0 +1,161 @@
+.practice .stage {
+  background: var(--paper);
+}
+
+.practice-view {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 4svh;
+}
+
+.practice-words {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1rem 4vw;
+  align-items: start;
+  margin-top: 2svh;
+}
+
+.practice-more {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: start;
+}
+
+.practice-more .action {
+  text-decoration: none;
+}
+
+.year {
+  --gap: 0.22rem;
+}
+
+.halves {
+  --block: clamp(1rem, 5.9svh - 0.8rem, 3.4rem);
+  display: grid;
+  grid-template-columns: repeat(53, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+/* On a wide screen both halves share one grid, so the second one starts after the weeks of the first. */
+.half-year {
+  display: contents;
+}
+
+.month,
+.halves .day {
+  grid-column: calc(var(--week) + var(--earlier));
+}
+
+.month {
+  position: relative;
+  grid-row: 1;
+  white-space: nowrap;
+}
+
+.halves .day {
+  height: var(--block);
+  transform: scale(var(--lift, 1));
+  transition: transform 0.2s;
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+  .halves .day {
+    scale: var(--pop, 1);
+  }
+}
+
+/* The dot bounces on the names of the months. */
+.stone {
+  position: absolute;
+  bottom: calc(100% + 0.1rem);
+  left: 0;
+  width: min(2.4vw, 3.8svh);
+  min-width: 1.1rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+  visibility: hidden;
+}
+
+/* The ring keeps blocks apart when they grow. */
+.day {
+  position: relative;
+  box-shadow: 0 0 0 var(--gap) var(--paper);
+  background: #eaddd5;
+}
+
+.level-1 {
+  background: #dfb0a8;
+}
+
+.level-2 {
+  background: #cd746f;
+}
+
+.level-3 {
+  background: #a92425;
+}
+
+.level-4 {
+  background: #611214;
+}
+
+.last-day {
+  position: absolute;
+  inset: -0.12rem;
+  background: var(--red);
+}
+
+.year figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 2rem;
+  margin-top: 0.8rem;
+}
+
+.scale {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.scale .day {
+  width: 0.6em;
+  height: 1em;
+  box-shadow: none;
+}
+
+@media (max-aspect-ratio: 1) {
+  .practice-view {
+    gap: 1.8svh;
+  }
+
+  .practice-words {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+  }
+
+  .year {
+    --gap: 0.16rem;
+  }
+
+  .halves {
+    --block: min(2svh, 1.6rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4svh;
+  }
+
+  .half-year {
+    --earlier: 0 !important;
+    display: grid;
+    grid-template-columns: repeat(27, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  .month.last {
+    justify-self: end;
+  }
+}

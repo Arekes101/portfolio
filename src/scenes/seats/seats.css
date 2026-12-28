@@ -1,0 +1,136 @@
+.seats .stage {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.seats-view {
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 1.5rem 4vw;
+}
+
+.seats-words {
+  align-self: center;
+}
+
+.seats .title {
+  font-size: clamp(1.7rem, min(4.2vw, 8vh), 5.6rem);
+}
+
+.seats-claim,
+.seats-result {
+  display: block;
+}
+
+.seats-result {
+  margin-top: 0.12em;
+}
+
+.seats-map {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  justify-self: center;
+  text-align: center;
+}
+
+.house {
+  --seat: min(4.25vw, 8.4svh, 5rem);
+  display: grid;
+  gap: calc(var(--seat) * 0.2);
+}
+
+.seat-row {
+  display: flex;
+  gap: calc(var(--seat) * 0.17);
+}
+
+.seat {
+  position: relative;
+  width: var(--seat);
+  height: var(--seat);
+  padding: 0;
+  border: 0;
+  border-radius: 34% 34% 18% 18%;
+  background: #3a3532;
+  /* Rows bend towards the stage. */
+  transform: translateY(calc(var(--from-middle) * var(--from-middle) * var(--seat) * -0.03));
+  transition: background-color 0.2s;
+}
+
+.seat:hover {
+  background: #6b615b;
+}
+
+.seat.taken {
+  background: var(--sand);
+}
+
+.our-seat,
+.first-in-line {
+  position: absolute;
+  background: var(--red);
+}
+
+.our-seat {
+  inset: 0;
+  border-radius: 26%;
+}
+
+.first-in-line {
+  top: calc(50% - 0.8rem);
+  left: calc(50% - 0.8rem);
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+}
+
+.seats-status {
+  min-height: 1.5em;
+  margin-top: 1.6rem;
+}
+
+.crowd {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.seats-narration {
+  align-self: end;
+}
+
+@media (max-aspect-ratio: 1) {
+  .seats-view {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    gap: 2.4svh 0;
+  }
+
+  .seats .title {
+    font-size: clamp(1.7rem, min(8.6vw, 5svh), 4.5rem);
+  }
+
+  .seats-words {
+    display: contents;
+  }
+
+  .seats-map {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .seats-status {
+    margin-top: 1rem;
+  }
+
+  .house {
+    --seat: min(8.6vw, 4.3svh, 4.4rem);
+  }
+
+  .seats .project-text,
+  .seats-narration {
+    grid-area: 3 / 1;
+  }
+}

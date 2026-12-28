@@ -1,0 +1,194 @@
+.balance .stage {
+  overflow: visible;
+  background: var(--sand);
+}
+
+/* The scene comes in as a wave that flattens when it reaches the top. */
+.crest {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: 13vh;
+  fill: var(--sand);
+  transform-origin: 50% 100%;
+}
+
+.balance-view {
+  overflow: clip;
+}
+
+.balance-words {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1rem 4vw;
+  align-items: start;
+  margin-top: 2svh;
+  pointer-events: none;
+}
+
+.balance-words a {
+  pointer-events: auto;
+}
+
+.balance .project-text {
+  margin-top: 0;
+}
+
+.land {
+  position: absolute;
+  inset: 22svh 0 0;
+  touch-action: pan-y;
+}
+
+.ground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--ink);
+}
+
+.rolling {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(4.6vw, 7svh);
+  min-width: 2.2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.handle {
+  position: absolute;
+  top: -1.5rem;
+  left: -1.5rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: grab;
+  touch-action: none;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+.handle:focus-visible {
+  outline-color: var(--red);
+}
+
+.handle svg {
+  width: 1.5rem;
+  fill: currentColor;
+}
+
+.holdings {
+  position: absolute;
+  inset: auto 0 calc(var(--edge) + 4.1em);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  color: var(--paper);
+  text-align: center;
+}
+
+.share {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, min(4.6vw, 7.4svh), 5.5rem);
+  line-height: 1.15;
+}
+
+.balance-foot {
+  position: absolute;
+  right: var(--edge);
+  bottom: var(--edge);
+  left: var(--edge);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--paper);
+}
+
+.balance-try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: 0.6rem 1.2rem;
+}
+
+@media (max-aspect-ratio: 1) {
+  .balance-words {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6svh;
+    margin-top: 0;
+  }
+
+  .land {
+    inset: 36svh 0 0;
+  }
+
+  .holdings {
+    bottom: 8.4rem;
+    font-size: 0.95em;
+    line-height: 1.25;
+  }
+
+  .holdings dd span {
+    display: block;
+  }
+
+  .share {
+    font-size: clamp(1.5rem, min(8vw, 5svh), 4rem);
+  }
+
+  .balance-foot {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .balance-try {
+    justify-content: space-between;
+  }
+}
+
+@media (max-aspect-ratio: 1) and (max-height: 720px) {
+  .holdings {
+    bottom: 6.4rem;
+  }
+
+  .balance .narration {
+    display: none;
+  }
+}
+
+@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+  .crest {
+    display: none;
+  }
+
+  .balance-view {
+    padding-bottom: 0;
+  }
+
+  .land {
+    position: relative;
+    inset: 0;
+    height: 27rem;
+    margin: 2rem calc(var(--edge) * -1) 0;
+  }
+
+  .balance-foot {
+    justify-content: end;
+  }
+}
