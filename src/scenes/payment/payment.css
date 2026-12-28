@@ -1,0 +1,141 @@
+.payment .stage,
+.payment-view {
+  pointer-events: none;
+}
+
+.payment-view {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+}
+
+.half {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 9svh 0;
+  min-width: 0;
+  padding: calc(var(--nav) + 4svh) var(--edge) var(--edge);
+  pointer-events: auto;
+}
+
+.sender {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.receiver {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.amount {
+  position: relative;
+}
+
+.owner {
+  font-size: 1.12em;
+}
+
+.payment-sum {
+  font-family: var(--display);
+  font-size: clamp(3rem, min(7.4vw, 14svh), 9rem);
+  line-height: 1.05;
+}
+
+.payment-note {
+  min-height: 1.42em;
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+.payment-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+
+.action.quiet {
+  background: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.slot,
+.coin {
+  position: absolute;
+  width: min(8.5vw, 15svh);
+  height: min(8.5vw, 15svh);
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.slot {
+  top: calc(50% - min(4.25vw, 7.5svh));
+  right: 6%;
+}
+
+.coin {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.coin.repeat {
+  background: none;
+  box-shadow: inset 0 0 0 0.22rem var(--red);
+}
+
+/* The line a repeat cannot cross. It lights up when one hits it. */
+.guard {
+  position: absolute;
+  inset: 0 auto 0 calc(50% - 0.3rem);
+  width: 0.6rem;
+  background: var(--red);
+  opacity: 0;
+}
+
+@media (max-aspect-ratio: 1) {
+  .payment-view {
+    grid-template: 1fr 1fr / minmax(0, 1fr);
+  }
+
+  .half {
+    grid-template-rows: auto 1fr;
+    gap: 1.4svh 0;
+    padding: 2.4svh var(--edge) 1.4svh;
+  }
+
+  .sender {
+    padding-top: var(--nav);
+  }
+
+  .payment .narration,
+  .payment .project-text {
+    align-self: end;
+  }
+
+  .payment-sum {
+    font-size: clamp(2.4rem, min(13vw, 7svh), 7rem);
+  }
+
+  .payment-buttons {
+    margin-top: 0.6rem;
+  }
+
+  .slot,
+  .coin {
+    width: min(20vw, 10svh);
+    height: min(20vw, 10svh);
+  }
+
+  .slot {
+    top: calc(50% - min(10vw, 5svh));
+    right: 2%;
+  }
+
+  .guard {
+    inset: calc(50% - 0.3rem) 0 auto;
+    width: auto;
+    height: 0.6rem;
+  }
+}

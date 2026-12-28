@@ -1,0 +1,93 @@
+.contact .stage {
+  background: var(--red);
+  color: var(--paper);
+}
+
+.contact-view {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 4svh;
+}
+
+.contact-title {
+  position: relative;
+  align-self: end;
+  justify-self: start;
+  font-family: var(--display);
+  font-size: min(19.5vw, 36svh);
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* A window with the height of the capitals. The typeface puts them 0.293em below the top of a line. */
+.contact-line {
+  display: flow-root;
+  height: 0.74em;
+  overflow: clip;
+}
+
+.contact-line + .contact-line {
+  margin-top: 0.1em;
+}
+
+.contact-word {
+  display: block;
+  margin-top: -0.273em;
+}
+
+/* The same size and place as the full stop of the typeface. */
+.full-stop {
+  position: absolute;
+  bottom: 0.02em;
+  left: calc(100% + 0.05em);
+  width: 0.198em;
+  height: 0.194em;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.full-stop i,
+.above {
+  display: block;
+  background: var(--paper);
+}
+
+.full-stop i {
+  height: 100%;
+}
+
+.above {
+  position: absolute;
+  bottom: 160%;
+  left: calc(100% + 0.05em);
+  width: 0.198em;
+  height: 0.198em;
+  border-radius: 50%;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 3vw;
+  font-size: clamp(1.4rem, min(3vw, 5svh), 3.4rem);
+  font-variation-settings: 'opsz' 24;
+  line-height: 1.3;
+}
+
+@media (max-aspect-ratio: 1) {
+  .contact-title {
+    font-size: 23.5vw;
+  }
+}
+
+@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+  .contact-view {
+    min-height: 100svh;
+  }
+
+  .above {
+    display: none;
+  }
+}

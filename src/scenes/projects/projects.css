@@ -1,0 +1,96 @@
+.projects .stage {
+  background: var(--sand);
+}
+
+.projects-view {
+  padding: calc(var(--nav) + 2.5rem) var(--edge) var(--edge);
+}
+
+.project-list {
+  position: relative;
+  margin-block: 2.4rem 3rem;
+}
+
+.project a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 0.4rem 4vw;
+  align-items: center;
+  padding-block: 1.05rem 1.15rem;
+  scroll-margin-block: var(--nav);
+  text-decoration: none;
+}
+
+.project h3 {
+  font-family: var(--display);
+  font-size: clamp(1.45rem, 3.5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.05;
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.project .project-stack {
+  display: block;
+  margin-block: 0.15rem 0;
+}
+
+.bullet-place,
+.bullet {
+  position: absolute;
+  left: 0;
+  width: clamp(0.8rem, 1.5vw, 1.7rem);
+  aspect-ratio: 1;
+}
+
+.bullet {
+  top: 0;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.active h3 {
+  transform: translateX(clamp(1.5rem, 2.8vw, 3.2rem));
+}
+
+.project a:hover h3,
+.project a:focus-visible h3 {
+  text-decoration: underline 0.06em;
+  text-underline-offset: 0.12em;
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+  .scene.projects {
+    height: calc(var(--tall, 100lvh) + 100lvh);
+  }
+
+  .projects .stage {
+    top: min(0px, calc(100lvh - var(--tall, 100lvh)));
+    height: auto;
+    min-height: 100lvh;
+  }
+}
+
+@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+  .bullet-holder {
+    display: none;
+  }
+}
+
+@media (max-aspect-ratio: 1) {
+  .projects-view {
+    padding-top: calc(var(--nav) + 1rem);
+  }
+
+  .project a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project h3 {
+    font-size: clamp(1.35rem, 6.6vw, 3rem);
+  }
+
+  .bullet-place {
+    top: 1.5rem;
+  }
+}

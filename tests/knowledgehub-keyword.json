@@ -1,0 +1,165 @@
+{
+ "about": "What KnowledgeHub's keyword search answers for its own 40 test questions, one passage per line. Made by running the Python project.",
+ "answers": [
+  [
+   "How do I turn the coffee maker on?",
+   2
+  ],
+  [
+   "Can I pour milk into the tank?",
+   3
+  ],
+  [
+   "What does E4 mean?",
+   4
+  ],
+  [
+   "The display shows E7, what now?",
+   5
+  ],
+  [
+   "Why does my espresso come out so slowly?",
+   2
+  ],
+  [
+   "How often should I descale the appliance?",
+   27
+  ],
+  [
+   "Which parts are safe to machine wash?",
+   1
+  ],
+  [
+   "How long is the Brewline warranty?",
+   0
+  ],
+  [
+   "How many vacation days do I get?",
+   27
+  ],
+  [
+   "Can I keep unused holidays for next year?",
+   8
+  ],
+  [
+   "When do I need a medical certificate?",
+   33
+  ],
+  [
+   "How long is maternity leave?",
+   27
+  ],
+  [
+   "What is the remote work policy?",
+   11
+  ],
+  [
+   "How soon must I submit trip expenses?",
+   27
+  ],
+  [
+   "Is there money for attending a conference?",
+   13
+  ],
+  [
+   "Someone took my work computer, who do I tell?",
+   39
+  ],
+  [
+   "How much notice do I give when I resign?",
+   27
+  ],
+  [
+   "When do wages arrive?",
+   5
+  ],
+  [
+   "What happens if I pay the landlord late?",
+   39
+  ],
+  [
+   "When do I get my security deposit back?",
+   39
+  ],
+  [
+   "Which utilities do I pay for myself?",
+   1
+  ],
+  [
+   "May I have a kitten in the apartment?",
+   23
+  ],
+  [
+   "Can I list the place on Airbnb?",
+   42
+  ],
+  [
+   "Who fixes a broken tap?",
+   39
+  ],
+  [
+   "Am I allowed to redecorate?",
+   20
+  ],
+  [
+   "Where is B14?",
+   43
+  ],
+  [
+   "How do I avoid charging someone twice?",
+   27
+  ],
+  [
+   "What is the rate limit?",
+   42
+  ],
+  [
+   "What does status 429 mean?",
+   27
+  ],
+  [
+   "How do I write a price of 10.50 dollars?",
+   29
+  ],
+  [
+   "How can I tell a webhook is genuine?",
+   9
+  ],
+  [
+   "How late can I give a customer their money back?",
+   39
+  ],
+  [
+   "How do I load more results?",
+   27
+  ],
+  [
+   "What replaced the source field?",
+   34
+  ],
+  [
+   "Do toddlers need a ticket?",
+   33
+  ],
+  [
+   "I cancelled my journey the day before, how much do I lose?",
+   33
+  ],
+  [
+   "How heavy can my suitcase be in sleeper class?",
+   37
+  ],
+  [
+   "Can I take my bike on the train?",
+   10
+  ],
+  [
+   "The train is badly delayed, can I get a refund?",
+   39
+  ],
+  [
+   "I left my umbrella in the coach, where is it?",
+   43
+  ]
+ ]
+}

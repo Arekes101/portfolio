@@ -1,0 +1,144 @@
+.opening .stage {
+  background: var(--sand);
+}
+
+.opening-view {
+  display: grid;
+  align-content: end;
+}
+
+.name {
+  --letters: min(14.42vw, 36svh);
+  font-family: var(--display);
+  font-size: var(--letters);
+  font-weight: 400;
+  line-height: 0.86;
+  white-space: nowrap;
+}
+
+.first-name,
+.last-name {
+  display: flex;
+}
+
+.first-name {
+  margin-left: -0.018em;
+}
+
+.last-name {
+  align-items: baseline;
+  margin-left: -0.028em;
+  color: var(--red);
+}
+
+.last-name .letter + .letter {
+  margin-left: 0.22em;
+}
+
+.syllable {
+  display: flex;
+}
+
+.letter {
+  position: relative;
+  display: inline-block;
+}
+
+/* Where the ball touches the letter: its own size, resting on the top edge of the capitals. */
+.landing,
+.ball {
+  display: block;
+  width: 0.24em;
+  height: 0.24em;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.landing {
+  position: absolute;
+  bottom: calc(50% + 0.27em);
+  left: calc(50% - 0.12em);
+  visibility: hidden;
+}
+
+.tumble,
+.face {
+  display: block;
+  transform-origin: 50% 82%;
+}
+
+.face {
+  position: relative;
+}
+
+/* A hard shadow, as if the letters were cut from paper. */
+.face::before {
+  content: attr(data-letter);
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  color: #bda394;
+  transform: translate(calc(0.022em - var(--light-x, 0) * 0.03em), calc(0.026em - var(--light-y, 0) * 0.02em));
+}
+
+.tumble {
+  isolation: isolate;
+}
+
+.ball {
+  margin-left: 0.09em;
+}
+
+.opening-text {
+  position: absolute;
+  top: calc(var(--nav) + 3.5svh);
+  right: var(--edge);
+  width: min(33ch, 49vw);
+  font-size: clamp(1.15rem, min(2.3vw, 4.1svh), 2.9rem);
+  line-height: 1.24;
+}
+
+@media (max-aspect-ratio: 1) {
+  .name {
+    --letters: min(21.2vw, 19svh);
+  }
+
+  .first-name {
+    flex-direction: column;
+  }
+
+  .opening-text {
+    top: calc(var(--nav) + 2svh);
+    left: var(--edge);
+    width: auto;
+    max-width: 30ch;
+    font-size: clamp(1.15rem, min(5.4vw, 3.1svh), 2.4rem);
+  }
+}
+
+@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+  .name {
+    --letters: min(14.42vw, 28svh);
+  }
+
+  .opening-view {
+    gap: 1.5rem;
+    min-height: 100svh;
+  }
+
+  .opening-text {
+    position: static;
+    order: -1;
+    justify-self: end;
+  }
+}
+
+@media (not ((prefers-reduced-motion: no-preference) and (min-height: 480px))) and (max-aspect-ratio: 1) {
+  .name {
+    --letters: min(21.2vw, 19svh);
+  }
+
+  .opening-text {
+    justify-self: start;
+  }
+}

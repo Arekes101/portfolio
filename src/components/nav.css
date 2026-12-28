@@ -1,0 +1,56 @@
+.menu {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav);
+  padding-inline: var(--edge);
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.menu a {
+  padding-block: 0.6rem;
+  pointer-events: auto;
+  text-decoration-line: none;
+  transition: color 0.2s;
+}
+
+.menu a:hover {
+  text-decoration-line: underline;
+}
+
+.menu nav {
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+  font-weight: 600;
+}
+
+.menu-home {
+  font-family: var(--display);
+}
+
+/* The project list scrolls under the menu. */
+.menu[data-tone='list'] {
+  background: var(--sand);
+}
+
+.menu[data-tone='dark'] a,
+.menu[data-tone='split'] .menu-home {
+  color: var(--paper);
+}
+
+@media (max-aspect-ratio: 1) {
+  .menu[data-tone='split'] a {
+    color: var(--paper);
+  }
+}
+
+@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+  /* Everything scrolls, so a menu that stays would lie on the text. */
+  .menu {
+    position: absolute;
+  }
+}
