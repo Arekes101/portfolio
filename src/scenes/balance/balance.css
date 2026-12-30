@@ -192,7 +192,7 @@
   }
 }
 
-@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
   .crests {
     display: none;
   }

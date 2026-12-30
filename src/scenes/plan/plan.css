@@ -133,7 +133,7 @@
   display: none;
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) {
   .loose-tick {
     position: absolute;
     top: -0.65em;
@@ -259,19 +259,29 @@
   }
 
   .kept {
-    font-size: 1em;
+    font-size: min(1em, 3.9vw); /* has to stay on one line */
   }
 }
 
 /* A small phone has room for the text or for the last lines, and these belong to what you see. */
 @media (max-aspect-ratio: 1) and (max-height: 720px) {
   .plan-view {
-    --sheet: min(68vw, 28svh);
+    --sheet: min(68vw, 31svh);
     gap: 0.9svh;
   }
 
-  .kept {
-    font-size: 0.92em;
+  /* The topics can only be read when they get the room of the subtitle and the levels. */
+  .sheet {
+    font-size: calc(var(--sheet) * 0.054);
+  }
+
+  .sheet h3 + p,
+  .sheet small {
+    display: none;
+  }
+
+  .sheet h4 {
+    margin-top: 0.5em;
   }
 
   .plan .narration {
@@ -279,7 +289,7 @@
   }
 }
 
-@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
   .in-box {
     display: none;
   }

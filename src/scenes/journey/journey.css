@@ -101,7 +101,7 @@
   font-weight: 700;
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) {
   .course-map {
     position: absolute;
     top: var(--nav);
@@ -191,7 +191,7 @@
   }
 }
 
-@media (max-aspect-ratio: 1) and (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+@media (max-aspect-ratio: 1) and (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) {
   .course-map {
     top: 41%;
     left: 3%;
@@ -200,7 +200,7 @@
   }
 }
 
-@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
   .model,
   .marble,
   .journey-controls,
@@ -231,7 +231,7 @@
   }
 }
 
-@media (max-aspect-ratio: 1) and (prefers-reduced-motion: reduce) {
+@media (not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px))) and (max-aspect-ratio: 1) {
   .journey .stage {
     display: flex;
     flex-direction: column;

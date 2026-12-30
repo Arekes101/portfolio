@@ -60,6 +60,12 @@ a {
   text-underline-offset: 0.22em;
 }
 
+/* No last line with a single word. */
+p,
+figcaption span {
+  text-wrap: pretty;
+}
+
 button,
 input {
   color: inherit;
@@ -120,7 +126,7 @@ button {
 
 /*
  * Scenes.
- * Without the story (little height, or a request for less motion) they are ordinary sections, one after the other.
+ * Without the story (a very small window, or a request for less motion) they are ordinary sections, one after the other.
  * With it, each scene is `--length` screens tall and holds its stage still while you scroll through it.
  * The next scene overlaps the last screen, so it always arrives on top of the one before.
  */
@@ -153,6 +159,10 @@ button {
 .project-text {
   max-width: 38ch;
   margin-top: 1.6rem;
+}
+
+.project-text > a {
+  white-space: nowrap;
 }
 
 .project-stack {
@@ -191,7 +201,7 @@ button {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) {
   .scene {
     height: calc(var(--length) * 100lvh);
   }
@@ -229,8 +239,8 @@ button {
   }
 }
 
-/* A low and wide window, like a browser with many toolbars on a small laptop. Every scene still has to fit into it. */
-@media (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1) and (min-height: 480px) and (max-height: 600px) {
+/* A low window, like a browser with many toolbars on a small laptop or phone. Every scene still has to fit into it. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) and (max-height: 600px) {
   body {
     font-size: 0.9rem;
   }
@@ -240,7 +250,13 @@ button {
   }
 }
 
-@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+@media (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1) and (min-width: 340px) and (min-height: 480px) and (max-height: 600px) {
+  .title {
+    font-size: min(7.2vw, 4.9svh);
+  }
+}
+
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
   /* These lines tell where the travelling dot is now. */
   .narration {
     display: none;

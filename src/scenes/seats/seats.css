@@ -130,7 +130,7 @@
  * The seats are a room before they are a map. `--crane` is 1 in the back row, looking at the stage, and 0 above the
  * house, where you look straight down on it.
  */
-@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) {
   .seats-map {
     --crane: 0;
     perspective: 58rem;
@@ -200,6 +200,7 @@
 
   .seats-status {
     margin-top: 1rem;
+    font-size: 0.95em;
   }
 
   .house {
@@ -212,7 +213,21 @@
   }
 }
 
-@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+@media (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1) and (min-width: 340px) and (min-height: 480px) and (max-height: 600px) {
+  .seats .title {
+    font-size: min(7.2vw, 4.9svh);
+  }
+
+  .seats-view {
+    gap: 1.6svh 0;
+  }
+
+  .seats-status {
+    margin-top: 0.7rem;
+  }
+}
+
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
   .on-stage {
     display: none;
   }

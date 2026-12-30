@@ -56,7 +56,7 @@ html[data-tone='split'] .menu-home {
   }
 }
 
-@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
   /* Everything scrolls, so a menu that stays would lie on the text. */
   .menu {
     position: absolute;

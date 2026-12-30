@@ -111,7 +111,7 @@
   line-height: 1.24;
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) {
   .opening .stage {
     transform-origin: 0 0;
   }
@@ -144,7 +144,7 @@
   }
 }
 
-@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
   .blocks,
   .page-edge {
     display: none;
@@ -166,7 +166,7 @@
   }
 }
 
-@media (not ((prefers-reduced-motion: no-preference) and (min-height: 480px))) and (max-aspect-ratio: 1) {
+@media (not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px))) and (max-aspect-ratio: 1) {
   .name {
     --letters: min(21.2cqw, 19svh);
   }

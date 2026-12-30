@@ -59,6 +59,15 @@
   font-size: inherit;
 }
 
+/* On a phone the full stop is smaller than a finger. */
+@media (pointer: coarse) {
+  .full-stop::after {
+    position: absolute;
+    inset: -0.9rem;
+    content: '';
+  }
+}
+
 .full-stop i,
 .above {
   display: block;
@@ -90,7 +99,7 @@
   max-width: 46ch;
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) {
   /* The canvas draws the letters. These only decide where they are, and can be pointed at. */
   .contact .face {
     visibility: hidden;
@@ -112,7 +121,7 @@
   }
 }
 
-@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
   .contact-view {
     min-height: 100svh;
   }

@@ -121,7 +121,7 @@
   height: 100%;
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) {
   .projects-view {
     display: grid;
     grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
@@ -265,7 +265,7 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 480px) and (max-aspect-ratio: 1) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) and (max-aspect-ratio: 1) {
   /* The title and the drum stay, and the list passes below them. */
   .projects-view {
     grid-template-columns: minmax(0, 1fr);
@@ -318,7 +318,7 @@
   }
 }
 
-@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
   .project {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

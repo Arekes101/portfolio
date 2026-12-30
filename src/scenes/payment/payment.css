@@ -97,7 +97,7 @@
   opacity: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) {
   .payment-view {
     perspective: 100rem;
   }
@@ -162,5 +162,15 @@
     inset: calc(50% - 0.3rem) 0 auto;
     width: auto;
     height: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1) and (min-width: 340px) and (min-height: 480px) and (max-height: 600px) {
+  .payment .narration {
+    display: none;
+  }
+
+  .half {
+    gap: 1svh 0;
   }
 }

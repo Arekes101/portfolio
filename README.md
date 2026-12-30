@@ -19,7 +19,7 @@ React, Vite, GSAP, three.js and plain CSS.
 - **Every transition is a thing from the story.** The page falls over and is the stage of a theatre, a ticket unfolds into the next page, a paper plane pulls the next scene behind it. Scenes can lie on top of each other for this. See [`Scene.jsx`](src/story/Scene.jsx).
 - **The letters are solid.** My name and the last words are cut out of thick board, with sides, light and shadows. That is a small renderer on a 2D canvas. See [`src/solid`](src/solid).
 - **The marble run and the city are 3D models.** They are built from code, without any model files, and three.js is only fetched when you come near them. Without WebGL these scenes show a flat picture. See [`src/world`](src/world).
-- **There is a still version.** With reduced motion switched on, or in a low window, the scenes are ordinary sections with the same content.
+- **There is a still version.** With reduced motion switched on, or in a very small window, the scenes are ordinary sections with the same content.
 - **LeetCode numbers refresh themselves.** Browsers cannot ask LeetCode directly, so [`api/leetcode.js`](api/leetcode.js) does it on Vercel and keeps the answer for six hours. The copy in [`leetcode.json`](src/data/leetcode.json) is shown until then.
 - **The search and the newspaper are real.** They rank lines like the word search in [KnowledgeHub](https://github.com/Arekes101/knowledgehub-rag) and stories like [NewsLens](https://github.com/Arekes101/newslens). Tests compare their answers with the originals.
 

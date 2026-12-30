@@ -198,14 +198,14 @@
   background: var(--red);
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) {
   .search .stage {
     background: none;
   }
 }
 
 /* You walk up to a wall of text, and what you were looking for comes off it. */
-@media (prefers-reduced-motion: no-preference) and (min-height: 480px) and (min-aspect-ratio: 1) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) and (min-aspect-ratio: 1) {
   .wall {
     --turn: 0;
     padding-right: calc(var(--edge) + 14%); /* its right side is closer to you, so it takes more room */
@@ -230,7 +230,7 @@
   }
 }
 
-@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
   .folded {
     display: none;
   }
@@ -315,7 +315,7 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1) and (min-height: 480px) and (max-height: 600px) {
+@media (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1) and (min-width: 340px) and (min-height: 480px) and (max-height: 600px) {
   .search .project-stack {
     display: none;
   }
