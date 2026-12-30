@@ -206,10 +206,10 @@
 
 @media (max-aspect-ratio: 1) {
   .plan-view {
-    --sheet: min(74vw, 34svh);
-    --ratio: 1.25;
+    --sheet: min(74vw, 32svh);
+    --ratio: 1.2;
     grid-template: auto auto auto auto 1fr / minmax(0, 1fr);
-    gap: 1.6svh;
+    gap: 1.3svh;
     padding-right: var(--edge);
   }
 
@@ -234,8 +234,48 @@
     padding-block: 0.28em;
   }
 
+  /* The message comes up beside the button. */
+  .plan-words {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.7rem 0.8rem;
+    align-items: center;
+  }
+
+  .plan-words .project-text {
+    grid-column: 1 / -1;
+  }
+
   .plan-words .action {
-    margin-top: 0.8rem;
+    margin-top: 0;
+    font-size: 0.92em;
+  }
+
+  .saved {
+    min-height: 0;
+    margin-top: 0;
+    font-size: 0.8em;
+    line-height: 1.25;
+  }
+
+  .kept {
+    font-size: 1em;
+  }
+}
+
+/* A small phone has room for the text or for the last lines, and these belong to what you see. */
+@media (max-aspect-ratio: 1) and (max-height: 720px) {
+  .plan-view {
+    --sheet: min(68vw, 28svh);
+    gap: 0.9svh;
+  }
+
+  .kept {
+    font-size: 0.92em;
+  }
+
+  .plan .narration {
+    display: none;
   }
 }
 

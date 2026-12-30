@@ -123,7 +123,7 @@ export default function Plan() {
     now.clock += seconds;
     if (time < FOLD[3] || !now.plane) now.plane = { ...start, heading: 0 };
     else if (time < END) {
-      const room = { x: across * 0.45, y: down * 0.2, width: across * 0.45, height: down * 0.55 };
+      const room = across > down ? { x: across * 0.45, y: down * 0.2, width: across * 0.42, height: down * 0.55 } : { x: across * 0.18, y: down * 0.26, width: across * 0.6, height: down * 0.3 };
       now.plane = fly(now.plane, now.pointer ?? wander(now.clock, room), seconds, reach * 1.15);
     }
     // At the end it crosses the window, with the next scene in its wake.

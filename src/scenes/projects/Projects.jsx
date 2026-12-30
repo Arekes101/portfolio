@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { codeOf, projects } from '../../content.js';
 import Scene from '../../story/Scene.jsx';
-import { blend, clamp, HIDDEN, lerp, ramp, smooth } from '../../story/track.js';
+import { blend, catchUp, clamp, HIDDEN, lerp, ramp, smooth } from '../../story/track.js';
 import { isPortrait, useStory } from '../../story/useStory.js';
 import { lastYear } from '../practice/calendar.js';
 import Drum from './Drum.jsx';
@@ -25,7 +25,7 @@ export default function Projects({ leetCode: { days, updated } }) {
   const bullet = useRef(null);
   const drum = useRef(null);
   const chosen = useRef(null); // the project that you point at, with `since`, or that has the focus
-  const move = useRef({ from: null, to: null, t: 1, last: null, time: 0, drawn: '' });
+  const move = useRef({ from: null, to: null, t: 1, last: null, time: 0, shift: 0, drawn: '' });
   const [active, setActive] = useState(null);
   const story = useStory();
 
@@ -91,10 +91,16 @@ export default function Projects({ leetCode: { days, updated } }) {
     drum.current.turn(index + slack, 1 - smooth(ramp(time, 0.5, 1.12)), seconds);
     if (time <= 0.05) now.last = null;
 
-    // The list is taller than the window, so it moves up while you go through it.
-    const { offsetTop, offsetHeight } = column.current;
+    // The list is taller than the window, so it moves up while you go through it. In an upright window the drum stays
+    // above it, and there the project that you see on the drum comes up to it, right after the dot has gone there.
+    const { offsetTop, offsetHeight, children } = column.current;
     const hidden = Math.max(0, offsetTop + offsetHeight - window.innerHeight);
-    view.current.style.setProperty('--passed', `${(-hidden * read).toFixed(1)}px`);
+    if (isPortrait()) {
+      const topOf = (i) => children[Math.max(0, i)].offsetTop - children[0].offsetTop;
+      const goal = chosen.current ? topOf(index) : lerp(topOf(passed - 1), topOf(passed), smooth(ramp(way - passed, 0.1, 0.6)));
+      now.shift = lerp(now.shift, Math.min(hidden, goal), catchUp(seconds, 0.06));
+    } else now.shift = hidden * read;
+    view.current.style.setProperty('--passed', `${-now.shift.toFixed(1)}px`);
   };
 
   /** The Tab key goes through the projects as well, and each of them has its moment. */

@@ -46,7 +46,7 @@ function Story({ story: { topic, title, hours, score, reason }, onLike, onSkip, 
       )}
       {!isInGlass && <p className="reason">{reason}</p>}
       <p className="story-foot">
-        <span>{topic}, {plural(hours, 'hour')} ago</span>
+        <span>{topic}<span className="hours">, {plural(hours, 'hour')} ago</span></span>
         <Skip className="skip" {...(!isInGlass && { type: 'button', onClick: onSkip, 'aria-label': `Skip: ${title}` })}>Skip</Skip>
       </p>
     </li>

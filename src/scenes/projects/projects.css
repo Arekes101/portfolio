@@ -273,16 +273,34 @@
 
   .projects .title {
     z-index: 2;
+    grid-row: 1;
     margin: 0 calc(var(--edge) * -1);
     padding: 0.4rem var(--edge) 0;
     background: var(--sand);
     translate: none;
   }
 
+  .projects .project-list {
+    grid-row: 3;
+  }
+
+  /* The rows fade out before they reach the drum. */
+  .projects-view::after {
+    content: '';
+    z-index: 1;
+    grid-area: 2 / 1;
+    align-self: end;
+    height: 1.3rem;
+    margin: 0 calc(var(--edge) * -1) -1.3rem;
+    background: linear-gradient(var(--sand), rgb(215 193 179 / 0%));
+    pointer-events: none;
+  }
+
   .drum-room {
     --face: min(15.5svh, 40vw);
     position: relative;
     z-index: 2;
+    grid-area: 2 / 1;
     right: 0;
     width: auto;
     height: 27svh;

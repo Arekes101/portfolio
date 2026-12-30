@@ -97,8 +97,10 @@
   opacity: 0.16;
 }
 
+/* It keeps the focus, so that the arrow keys go on steering and Enter serves the next ball. */
 .playing .arcade-title .action {
-  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .paddle {

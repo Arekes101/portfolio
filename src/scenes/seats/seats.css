@@ -38,13 +38,15 @@
   --seat: min(4.1vw, 7.6svh, 5rem);
   display: grid;
   gap: calc(var(--seat) * 0.2);
+  width: max-content;
+  margin-inline: auto;
 }
 
 .podium {
   position: relative;
   display: grid;
   place-items: center;
-  height: calc(var(--seat) * 0.6);
+  height: max(var(--seat) * 0.6, 1.4em);
   margin-bottom: calc(var(--seat) * 0.36);
   background: var(--sand);
   color: var(--ink);

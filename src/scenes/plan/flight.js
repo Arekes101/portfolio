@@ -16,7 +16,7 @@ export function fly(plane, goal, seconds, size) {
   const [dx, dy] = [goal.x - plane.x, goal.y - plane.y];
   const wanted = clamp(turnTo(plane.heading, headingOf(dx, dy)) * 3, -TURN, TURN);
   const heading = plane.heading + wanted * seconds;
-  const speed = size * clamp(Math.hypot(dx, dy) / size, 0.9, 2.6);
+  const speed = size * clamp(Math.hypot(dx, dy) / size, 0.9, 2.6) * (1 - 0.45 * (Math.abs(wanted) / TURN)); // slower in a curve
   return { x: plane.x + Math.sin(heading) * speed * seconds, y: plane.y - Math.cos(heading) * speed * seconds, heading };
 }
 
