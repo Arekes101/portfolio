@@ -9,6 +9,7 @@ import './payment.css';
 
 const START = 2000;
 const AMOUNT = 500;
+const LENGTH = 5;
 const ARRIVAL = 2.32; // scene time when the coin crosses the middle
 const rupees = new Intl.NumberFormat('en-IN');
 
@@ -64,10 +65,19 @@ export default function Payment() {
     }
   };
 
-  const play = (timeline) => {
+  // The two halves are the doors of a vault. They swing shut in front of you, and later they open inwards. On a phone one
+  // hangs above the other, so they turn around their outer edges there too.
+  const play = (timeline, { portrait }) => {
+    const [axis, side] = portrait ? ['rotationX', 1] : ['rotationY', -1];
+    const [open, shut, inwards] = [90, 0, -90].map((angle) => angle * side);
+    const swing = { duration: 0.64, ease: 'power2.inOut' };
     timeline
-      .fromTo('.sender', { yPercent: -101 }, { yPercent: 0, duration: 0.62, ease: 'power2.inOut' }, 1)
-      .fromTo('.receiver', { yPercent: 101 }, { yPercent: 0, duration: 0.62, ease: 'power2.inOut' }, 1)
+      .fromTo('.sender', { [axis]: open }, { [axis]: shut, ...swing }, 1)
+      .fromTo('.receiver', { [axis]: -open }, { [axis]: shut, ...swing }, 1)
+      .fromTo('.door-shade', { opacity: 0.55 }, { opacity: 0, ...swing }, 1)
+      .to('.sender', { [axis]: inwards, ...swing, duration: 0.8 }, LENGTH - 0.92)
+      .to('.receiver', { [axis]: -inwards, ...swing, duration: 0.8 }, LENGTH - 0.92)
+      .to('.door-shade', { opacity: 0.55, ...swing, duration: 0.8 }, LENGTH - 0.92)
       .from('.receiver .title', { ...HIDDEN, y: 40, duration: 0.2 }, 2.95)
       .from('.payment-more', { ...HIDDEN, y: 30, duration: 0.25 }, 3)
       .from('.payment-buttons', { ...HIDDEN, y: 30, duration: 0.25 }, 3);
@@ -83,7 +93,7 @@ export default function Payment() {
     const before = story.current;
     if (now.paid !== before.paid) setPaid(now.paid);
     if (now.lost !== before.lost) setLost(now.lost);
-    if (now.repeated && !before.repeated && time < 4.9) throwCoin(true);
+    if (now.repeated && !before.repeated && time < LENGTH - 0.1) throwCoin(true);
     if (!now.repeated && before.repeated) setRepeats(0);
     story.current = now;
   };
@@ -108,7 +118,7 @@ export default function Payment() {
   };
 
   return (
-    <Scene id="payment" className="payment" wipes length={5} rest={3.6} turn={1.4} tone="split" play={play} onTime={onTime} aria-labelledby="payment-title">
+    <Scene id="payment" className="payment" wipes leaves length={LENGTH} rest={3.6} turn={1.4} tone="split" play={play} onTime={onTime} aria-labelledby="payment-title">
       <div ref={stage} className="view payment-view">
         <h2 id="payment-title" className="sr-only">Sent twice, paid once</h2>
         <div className="half sender">
@@ -128,6 +138,7 @@ export default function Payment() {
             </div>
           </div>
           <p className="narration">Now it’s {AMOUNT} rupees.</p>
+          <i className="door-shade" />
         </div>
         <div className="half receiver">
           <p className="title" aria-hidden="true">Paid once</p>
@@ -142,6 +153,7 @@ export default function Payment() {
             </p>
           </div>
           <ProjectText project={projects.payment} className="payment-more" />
+          <i className="door-shade" />
         </div>
         <i className="guard" />
       </div>

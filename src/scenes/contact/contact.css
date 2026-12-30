@@ -3,6 +3,13 @@
   color: var(--paper);
 }
 
+.contact-blocks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 .contact-view {
   display: grid;
   grid-template-rows: 1fr auto auto;
@@ -10,42 +17,55 @@
 }
 
 .contact-title {
-  position: relative;
   align-self: end;
   justify-self: start;
   font-family: var(--display);
-  font-size: min(19.5vw, 36svh);
+  font-size: min(19vw, 34svh);
   font-weight: 400;
-  line-height: 1;
+  line-height: 0.86;
+  white-space: nowrap;
 }
 
-/* A window with the height of the capitals. The typeface puts them 0.293em below the top of a line. */
 .contact-line {
-  display: flow-root;
-  height: 0.74em;
-  overflow: clip;
+  display: flex;
+  align-items: baseline;
 }
 
-.contact-line + .contact-line {
-  margin-top: 0.1em;
+.contact .letter {
+  position: relative;
+  display: inline-block;
 }
 
-.contact-word {
-  display: block;
-  margin-top: -0.273em;
+/* Stands on the baseline and has no size, see opening.css. */
+.contact .foot {
+  display: inline-block;
 }
 
 /* The same size and place as the full stop of the typeface. */
+.contact .end {
+  width: 0.198em;
+  margin-left: 0.05em;
+}
+
 .full-stop {
   position: absolute;
-  bottom: 0.02em;
-  left: calc(100% + 0.05em);
-  width: 0.198em;
+  bottom: 0;
+  left: 0;
+  width: 100%;
   height: 0.194em;
   padding: 0;
   border: 0;
   background: none;
   font-size: inherit;
+}
+
+/* On a phone the full stop is smaller than a finger. */
+@media (pointer: coarse) {
+  .full-stop::after {
+    position: absolute;
+    inset: -0.9rem;
+    content: '';
+  }
 }
 
 .full-stop i,
@@ -60,8 +80,7 @@
 
 .above {
   position: absolute;
-  bottom: 160%;
-  left: calc(100% + 0.05em);
+  bottom: 1.6em;
   width: 0.198em;
   height: 0.198em;
   border-radius: 50%;
@@ -76,17 +95,38 @@
   line-height: 1.3;
 }
 
+.contact .narration {
+  max-width: 46ch;
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) {
+  /* The canvas draws the letters. These only decide where they are, and can be pointed at. */
+  .contact .face {
+    visibility: hidden;
+  }
+
+  .full-stop {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .full-stop:active {
+    cursor: grabbing;
+  }
+}
+
 @media (max-aspect-ratio: 1) {
   .contact-title {
     font-size: 23.5vw;
   }
 }
 
-@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
   .contact-view {
     min-height: 100svh;
   }
 
+  .contact-blocks,
   .above {
     display: none;
   }

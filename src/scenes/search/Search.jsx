@@ -21,8 +21,9 @@ const QUESTIONS = [
   { text: 'Can I take my bike on the train?', line: 38 },
 ];
 const [STORY] = QUESTIONS;
-const TYPING = [1.12, 1.7]; // scene time in which the question is typed
-const MEANING = 2.3; // scene time when meaning joins in
+const OPEN = 1.86; // scene time when the letter has unfolded
+const TYPING = [2.02, 2.6]; // scene time in which the question is typed
+const MEANING = 3.2; // scene time when meaning joins in
 
 const NOTES = {
   typing: '',
@@ -68,7 +69,7 @@ export default function Search() {
       const y = column.contains(target)
         ? height * 0.46 - target.offsetTop - target.offsetHeight / 2
         : room * (((found.line + 3) * (0.31 + i * 0.17)) % 1);
-      gsap.to(column, { y: clamp(y, room, 0), duration: isStory() ? 1.1 + i * 0.25 : 0, ease: 'power3.out' });
+      gsap.to(column, { y: clamp(y, room, height * 0.3), duration: isStory() ? 1.1 + i * 0.25 : 0, ease: 'power3.out' });
     });
   }, [found]);
 
@@ -77,15 +78,22 @@ export default function Search() {
   const play = (timeline, { portrait }) => {
     gsap.set('.wall-column', { y: 0 });
     if (portrait) timeline.to('.narration', { ...HIDDEN, duration: 0.12 }, MEANING);
+    // A sealed letter flies in, and unfolds until it is the page.
     timeline
-      .fromTo('.wall', { yPercent: 14 }, { yPercent: -4, duration: 3 }, 0)
-      .fromTo('.stage', { '--slant': 1 }, { '--slant': 0, duration: 0.75 }, 0.25)
+      .fromTo('.fold-middle', { yPercent: 330, scale: 0.3, rotation: -24 }, { yPercent: 0, scale: 0.42, rotation: 4, duration: 0.3, ease: 'power2.out' }, 1)
+      .to('.fold-middle', { scale: 1, rotation: 0, duration: 0.36, ease: 'power2.inOut' }, 1.4)
+      .fromTo('.fold-upper', { rotationX: -178, backgroundColor: '#cbbcb2' }, { rotationX: 0, backgroundColor: '#fff6f2', duration: 0.32, ease: 'power1.inOut' }, 1.38)
+      .fromTo('.fold-lower', { rotationX: 179, backgroundColor: '#bfb0a6' }, { rotationX: 0, backgroundColor: '#fff6f2', duration: 0.32, ease: 'power1.inOut' }, 1.54)
+      .set('.stage', { backgroundColor: '#fff6f2' }, OPEN)
+      .from('.search-view', { ...HIDDEN, duration: 0.16 }, OPEN - 0.14)
+      .fromTo('.wall', { yPercent: 14 }, { yPercent: -4, duration: 3 }, 1)
+      .fromTo('.wall', { '--turn': 1 }, { '--turn': 0, duration: 1.1, ease: 'power2.out' }, OPEN - 0.14)
       .from('.search-more', { ...HIDDEN, y: 30, duration: 0.25 }, MEANING + 0.1);
   };
 
   const onTime = (time) => {
     if (asked.current) {
-      if (time < 0.2) asked.current = false;
+      if (time < 1.2) asked.current = false;
       return;
     }
     setText(STORY.text.slice(0, Math.round(ramp(time, ...TYPING) * STORY.text.length)));
@@ -126,7 +134,14 @@ export default function Search() {
   const lit = found.line !== null && !['none', 'typing'].includes(found.step);
 
   return (
-    <Scene id="search" className="search" length={4} rest={2.75} tone="light" play={play} onTime={onTime} onFrame={onFrame} aria-labelledby="search-title">
+    <Scene id="search" className="search" wipes length={5} rest={3.65} turn={1.6} tone="light" play={play} onTime={onTime} onFrame={onFrame} aria-labelledby="search-title">
+      <div className="folded" aria-hidden="true">
+        <div className="fold-middle">
+          <div className="fold-upper" />
+          <div className="fold-lower" />
+          <i className="seal" data-dot="1.24 1.36" data-arc="0.2" />
+        </div>
+      </div>
       <div ref={view} className="view search-view">
         <div className="search-words">
           <h2 id="search-title" className="title">The answer is in here somewhere</h2>
@@ -135,7 +150,7 @@ export default function Search() {
             <input id="question" type="text" autoComplete="off" spellCheck="false" placeholder="Ask something" value={text} onChange={typeOwn} maxLength={60} />
             <span className="typed" aria-hidden="true">
               {text}
-              <i className="cursor" data-dot="0.95 1.76" data-arc="0.1" />
+              <i className="cursor" data-dot="1.9 2.66" data-arc="0.1" />
             </span>
           </div>
           <p className="search-note" role="status">
@@ -157,23 +172,25 @@ export default function Search() {
         </div>
 
         <div ref={wall} className={lit ? 'wall lit' : 'wall'} aria-hidden="true">
-          {columns.map((column, i) => (
-            <div key={i} className="wall-column" data-depth={[0.9, 0.3, 0.6][i]}>
-              {column.map(({ line, i: number }) => {
-                const isFound = lit && number === found.line;
-                return (
-                  <p key={number} data-line={number} className={isFound ? 'passage found' : 'passage'}>
-                    <i className="margin" />
-                    {isFound ? pieces(line, found.words) : line}
-                  </p>
-                );
-              })}
-            </div>
-          ))}
+          <div className="wall-side">
+            {columns.map((column, i) => (
+              <div key={i} className="wall-column" data-depth={[0.9, 0.3, 0.6][i]}>
+                {column.map(({ line, i: number }) => {
+                  const isFound = lit && number === found.line;
+                  return (
+                    <p key={number} data-line={number} className={isFound ? 'passage found' : 'passage'}>
+                      <i className="margin" />
+                      {isFound ? pieces(line, found.words) : line}
+                    </p>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
         </div>
 
         <p className="narration search-narration">Now it’s a question.</p>
-        <i ref={mark} className="search-mark" data-dot="1.98 end" data-arc="0.18" />
+        <i ref={mark} className="search-mark" data-dot="2.88 end" data-arc="0.18" />
       </div>
     </Scene>
   );

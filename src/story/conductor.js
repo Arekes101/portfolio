@@ -17,8 +17,17 @@ let screen = 1;
 let position = 0;
 let stale = true;
 
+/** Where the red dot was drawn last, in the window. Dot.jsx writes it and scenes may look at it. */
+export const dot = { x: 0, y: 0, width: 0, height: 0 };
+
 /** Reads every size and place again, before the next frame. */
 export const remeasure = () => {
+  stale = true;
+};
+
+/** Goes on from the scroll position at once, without playing the way there. */
+export const settle = () => {
+  position = window.scrollY;
   stale = true;
 };
 
@@ -35,9 +44,21 @@ function measure() {
     const at = (time) => scene.top + (time - 1) * screen;
     const untilNext = scene.length - 1; // the next scene starts to cover this one
     for (const anchor of scene.element.querySelectorAll('[data-dot]')) {
-      const [start, end = start] = anchor.dataset.dot.split(' ').map((time) => (time === 'end' ? untilNext : Number(time)));
+      const { dataset } = anchor;
+      const [start, end = start] = dataset.dot.split(' ').map((time) => (time === 'end' ? untilNext : Number(time)));
       const { backgroundColor: color, borderTopLeftRadius: radius } = getComputedStyle(anchor);
-      stops.push({ anchor, start: at(start), end: at(end), arc: Number(anchor.dataset.arc ?? 0.08) * screen, fall: 'fall' in anchor.dataset, color, radius });
+      stops.push({
+        anchor,
+        start: at(start),
+        end: at(end),
+        arc: Number(dataset.arc ?? 0.08) * screen,
+        fall: 'fall' in dataset,
+        ghost: 'ghost' in dataset,
+        ring: Number(dataset.ring ?? 0),
+        live: 'live' in dataset,
+        color,
+        radius,
+      });
     }
   }
   stops.sort((a, b) => a.start - b.start);
@@ -99,4 +120,13 @@ export function reveal(element) {
   window.scrollTo(0, scene.top + (scene.rest - 1) * screen);
   // A scene that is taller than the window has to scroll a little further.
   if (element.closest('.stage').offsetHeight > screen + 1) element.scrollIntoView({ block: 'nearest' });
+}
+
+/**
+ * How far a stage has already been scrolled up, in pixels. The clock runs a little behind the scroll position, so a
+ * stage that leaves on top of the next scene uses this to stay where it is until it is gone.
+ */
+export function slipOf(stage) {
+  const { bottom } = stage.parentElement.getBoundingClientRect();
+  return Math.max(0, stage.offsetHeight - bottom);
 }

@@ -11,7 +11,7 @@ const LINKS = [
 export default function Nav() {
   const header = useRef(null);
 
-  // The menu lies on top of the scenes, so it takes the colour that can be read on the one below it.
+  // The menu and the marks at the edge lie on top of the scenes, so they take the colour that can be read on the one below.
   useEffect(() => {
     const recolour = () => {
       const middle = header.current.offsetHeight / 2;
@@ -19,7 +19,7 @@ export default function Nav() {
         const waiting = isStory() ? (Number(scene.dataset.turn) - 1) * window.innerHeight : 0;
         return scene.getBoundingClientRect().top + waiting <= middle;
       });
-      header.current.dataset.tone = under?.dataset.tone ?? 'light';
+      document.documentElement.dataset.tone = under?.dataset.tone ?? 'light';
     };
     recolour();
     window.addEventListener('scroll', recolour, { passive: true });

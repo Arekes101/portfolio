@@ -37,27 +37,26 @@ html {
   scrollbar-color: var(--red) var(--sand);
 }
 
-html:has(.menu[data-tone='dark']) {
+html[data-tone='dark'] {
   scrollbar-color: var(--red) var(--ink);
 }
 
-/* The project list scrolls under the menu. */
-.menu[data-tone='list'] {
-  background: var(--sand);
+html[data-tone='red'] {
+  scrollbar-color: var(--paper) var(--red);
 }
 
-.menu[data-tone='dark'] a,
-.menu[data-tone='split'] .menu-home {
+html:is([data-tone='dark'], [data-tone='red']) .menu a,
+html[data-tone='split'] .menu-home {
   color: var(--paper);
 }
 
 @media (max-aspect-ratio: 1) {
-  .menu[data-tone='split'] a {
+  html[data-tone='split'] .menu a {
     color: var(--paper);
   }
 }
 
-@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
   /* Everything scrolls, so a menu that stays would lie on the text. */
   .menu {
     position: absolute;

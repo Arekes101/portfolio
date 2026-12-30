@@ -45,9 +45,15 @@
   display: inline-block;
 }
 
+/* Stands on the baseline and has no size. The canvas reads from it where a letter starts and how large it is. */
+.foot {
+  display: inline-block;
+}
+
 /* Where the ball touches the letter: its own size, resting on the top edge of the capitals. */
 .landing,
-.ball {
+.ball,
+.page-edge {
   display: block;
   width: 0.24em;
   height: 0.24em;
@@ -62,14 +68,9 @@
   visibility: hidden;
 }
 
-.tumble,
-.face {
-  display: block;
-  transform-origin: 50% 82%;
-}
-
 .face {
   position: relative;
+  isolation: isolate;
 }
 
 /* A hard shadow, as if the letters were cut from paper. */
@@ -82,12 +83,23 @@
   transform: translate(calc(0.022em - var(--light-x, 0) * 0.03em), calc(0.026em - var(--light-y, 0) * 0.02em));
 }
 
-.tumble {
-  isolation: isolate;
-}
-
 .ball {
   margin-left: 0.09em;
+}
+
+.blocks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.page-edge {
+  position: absolute;
+  bottom: 100%;
+  left: calc(50% - min(1.73cqw, 4.3svh));
+  width: min(3.46cqw, 8.6svh);
+  height: min(3.46cqw, 8.6svh);
 }
 
 .opening-text {
@@ -97,6 +109,21 @@
   width: min(33ch, 49vw);
   font-size: clamp(1.15rem, min(2.3vw, 4.1svh), 2.9rem);
   line-height: 1.24;
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) {
+  .opening .stage {
+    transform-origin: 0 0;
+  }
+
+  /* The canvas draws the letters. These only decide where they are, and can be pointed at. */
+  .face {
+    visibility: hidden;
+  }
+
+  .letter {
+    cursor: pointer;
+  }
 }
 
 @media (max-aspect-ratio: 1) {
@@ -117,7 +144,12 @@
   }
 }
 
-@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
+  .blocks,
+  .page-edge {
+    display: none;
+  }
+
   .name {
     --letters: min(14.42cqw, 28svh);
   }
@@ -134,7 +166,7 @@
   }
 }
 
-@media (not ((prefers-reduced-motion: no-preference) and (min-height: 480px))) and (max-aspect-ratio: 1) {
+@media (not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px))) and (max-aspect-ratio: 1) {
   .name {
     --letters: min(21.2cqw, 19svh);
   }

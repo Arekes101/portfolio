@@ -1,0 +1,88 @@
+/* It lies in the margin at the right, next to the scrollbar. Phones have no room for it there. */
+.rail {
+  --mark: var(--ink);
+  --sheet: var(--paper);
+  position: fixed;
+  z-index: 45;
+  top: 50%;
+  right: 0;
+  color: var(--mark);
+  transform: translateY(-50%);
+}
+
+.rail a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--edge) - 0.25rem);
+  height: min(1.75rem, 5svh);
+}
+
+.rail svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: currentColor;
+  opacity: 0.5;
+  transition: opacity 0.2s, transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.rail a:is(:hover, :focus-visible) svg,
+.rail [aria-current] svg {
+  opacity: 1;
+  transform: scale(1.35);
+}
+
+.rail [aria-current] {
+  color: var(--red);
+}
+
+.rail span {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  padding: 0.15em 0.6em 0.25em;
+  background: var(--mark);
+  color: var(--sheet);
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0.6rem, -50%);
+  transition: opacity 0.15s, transform 0.2s;
+  white-space: nowrap;
+}
+
+.rail a:is(:hover, :focus-visible) span {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.rail a:focus-visible {
+  outline-offset: -2px;
+}
+
+html[data-tone='dark'] .rail {
+  --mark: var(--paper);
+  --sheet: var(--ink);
+}
+
+/* Red on red cannot be seen. */
+html[data-tone='red'] .rail {
+  --mark: var(--paper);
+  --sheet: var(--red);
+}
+
+html[data-tone='red'] .rail [aria-current] {
+  color: var(--paper);
+}
+
+@media (max-aspect-ratio: 1), (max-width: 60rem) {
+  .rail {
+    display: none;
+  }
+}
+
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
+  .rail {
+    display: none;
+  }
+}

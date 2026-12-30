@@ -1,0 +1,246 @@
+.journey .stage {
+  background: var(--sand);
+}
+
+.course-map {
+  display: block;
+  font-family: var(--display);
+  text-anchor: middle;
+}
+
+.map-road,
+.map-dish {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 0.92;
+}
+
+.map-dish {
+  stroke-width: 0.14;
+}
+
+.map-paper {
+  fill: var(--paper);
+}
+
+.map-wood {
+  fill: #a98e7e;
+}
+
+.model {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  opacity: 0;
+  touch-action: pan-y;
+  /* It must not run through the text. */
+  mask-image: linear-gradient(90deg, transparent 33%, #000 44%);
+}
+
+.model:active {
+  cursor: grabbing;
+}
+
+.marble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.journey-view {
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 33vw);
+  gap: 1.5rem 0;
+  pointer-events: none;
+}
+
+.journey-words {
+  align-self: center;
+}
+
+.journey .title {
+  font-size: clamp(1.8rem, min(4.1vw, 7.2svh), 5.4rem);
+}
+
+.journey-text {
+  display: grid;
+  margin-top: 1.4rem;
+}
+
+.step {
+  max-width: 30ch;
+}
+
+.step h3 {
+  margin-bottom: 0.2em;
+  font-size: 1.35em;
+  line-height: 1.2;
+}
+
+.journey-more {
+  max-width: 34ch;
+}
+
+.journey-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block: 1.1rem 0.8rem;
+}
+
+.journey-controls button {
+  pointer-events: auto;
+}
+
+.journey-news {
+  min-height: 2.84em;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) {
+  .course-map {
+    position: absolute;
+    top: var(--nav);
+    left: 37%;
+    width: 60%;
+    height: calc(100% - var(--nav) - 1rem);
+  }
+
+  .journey.ready .course-map {
+    visibility: hidden;
+  }
+
+  .journey.ready .model {
+    opacity: 1;
+  }
+
+  .journey:not(.ready) .journey-controls,
+  .journey:not(.ready) .journey-news {
+    display: none;
+  }
+
+  .steps,
+  .journey-more {
+    grid-area: 1 / 1;
+  }
+
+  .steps {
+    display: grid;
+  }
+
+  .step {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(1.4rem);
+    transition: opacity 0.2s, transform 0.35s;
+  }
+
+  .step.now {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The ones that have been told leave upwards. */
+  .step:has(~ .now) {
+    transform: translateY(-1.4rem);
+  }
+}
+
+@media (max-aspect-ratio: 1) {
+  .journey-view {
+    grid-template: 1fr auto / minmax(0, 1fr);
+  }
+
+  .journey-words {
+    align-self: start;
+  }
+
+  .journey .title {
+    font-size: clamp(1.4rem, min(7.2vw, 4.4svh), 4rem);
+  }
+
+  .journey-text {
+    margin-top: 0.7rem;
+  }
+
+  .step,
+  .journey-more {
+    max-width: 46ch;
+  }
+
+  .journey-controls {
+    margin-block: 0.8rem 0.5rem;
+  }
+
+  .model {
+    mask-image: linear-gradient(transparent 33%, #000 41%, #000 85%, transparent 92%);
+  }
+
+  .journey-controls .action {
+    padding-inline: 0.8em;
+  }
+}
+
+@media (max-aspect-ratio: 1) and (max-height: 720px) {
+  .journey-more > p:first-child {
+    display: none;
+  }
+}
+
+@media (max-aspect-ratio: 1) and (prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px) {
+  .course-map {
+    top: 41%;
+    left: 3%;
+    width: 94%;
+    height: 50%;
+  }
+}
+
+@media not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px)) {
+  .model,
+  .marble,
+  .journey-controls,
+  .journey-news {
+    display: none;
+  }
+
+  .journey-view {
+    display: block;
+  }
+
+  .course-map {
+    float: right;
+    width: min(46%, 34rem);
+    margin: var(--nav) var(--edge) 2rem 2rem;
+  }
+
+  .step + .step {
+    margin-top: 0.9rem;
+  }
+
+  .step {
+    max-width: 44ch;
+  }
+
+  .journey-more {
+    margin-top: 1.4rem;
+  }
+}
+
+@media (not ((prefers-reduced-motion: no-preference) and (min-width: 340px) and (min-height: 480px))) and (max-aspect-ratio: 1) {
+  .journey .stage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .course-map {
+    float: none;
+    order: 1;
+    width: calc(100% - 2 * var(--edge));
+    margin: 0 var(--edge) var(--nav);
+  }
+}
