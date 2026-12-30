@@ -13,7 +13,8 @@ const COLUMNS = 9;
 const OURS = 'D5';
 const seats = ROWS.flatMap((row) => Array.from({ length: COLUMNS }, (_, i) => `${row}${i + 1}`));
 
-const RUSH = [0.8, 2.5]; // scene time in which 100 people run for the seat
+const CRANE = [1.55, 2.35]; // scene time in which the view rises from the back row until it is the map
+const RUSH = [2, 3.55]; // scene time in which 100 people run for the seat
 
 export default function Seats() {
   const canvas = useRef(null);
@@ -52,12 +53,14 @@ export default function Seats() {
   }, []);
 
   const play = (timeline, { portrait }) => {
-    if (portrait) timeline.to('.narration', { ...HIDDEN, duration: 0.12 }, 1.8);
+    if (portrait) timeline.to('.narration', { ...HIDDEN, duration: 0.12 }, 2.9);
     timeline
-      .from('.seat-row', { y: (i) => 60 + i * 55, duration: 0.95, ease: 'power2.out' }, 0.15)
-      .from('.seats-result', { ...HIDDEN, yPercent: 60, duration: 0.14, ease: 'back.out(2)' }, 1.8)
-      .to('.seats-claim', { opacity: 0.5, duration: 0.14 }, 1.8)
-      .from('.seats-more', { ...HIDDEN, y: 30, duration: 0.25 }, 1.95);
+      .fromTo('.seats-map', { '--crane': 1 }, { '--crane': 0, duration: CRANE[1] - CRANE[0], ease: 'power2.inOut' }, CRANE[0])
+      .from('.seats-claim', { ...HIDDEN, x: -60, duration: 0.3, ease: 'power2.out' }, 2)
+      .from('.narration', { ...HIDDEN, duration: 0.2 }, 2.1)
+      .from('.seats-result', { ...HIDDEN, yPercent: 60, duration: 0.14, ease: 'back.out(2)' }, 2.9)
+      .to('.seats-claim', { opacity: 0.5, duration: 0.14 }, 2.9)
+      .from('.seats-more', { ...HIDDEN, y: 30, duration: 0.25 }, 3.05);
   };
   const onTime = (time) => {
     if (run.current?.isActive()) return;
@@ -102,7 +105,7 @@ export default function Seats() {
   };
 
   return (
-    <Scene id="seats" className="seats" length={4} rest={2.7} tone="dark" play={play} onTime={onTime} aria-labelledby="seats-title">
+    <Scene id="seats" className="seats" wipes length={5.2} rest={3.7} turn={1.35} tone="dark" play={play} onTime={onTime} aria-labelledby="seats-title">
       <div className="view seats-view">
         <div className="seats-words">
           <h2 id="seats-title" className="title">
@@ -113,9 +116,15 @@ export default function Seats() {
         </div>
 
         <div className="seats-map">
-          <div ref={house} className="house" role="group" aria-label="Seats" onKeyDown={move}>
+          <div ref={house} className="house" role="group" aria-label="Seats" onKeyDown={move} data-tilt="9">
+            <div className="podium" aria-hidden="true">
+              {/* The page of the opening falls onto these corners, clockwise from the top left. */}
+              {['0 0', '0 100%', '100% 100%', '100% 0'].map((place) => <i key={place} className="podium-corner" style={{ inset: `${place.split(' ')[0]} auto auto ${place.split(' ')[1]}` }} />)}
+              Stage
+              <i className="on-stage" data-dot="1.62 1.7" data-fall />
+            </div>
             {ROWS.map((row, i) => (
-              <div key={row} className="seat-row" data-depth={i / (ROWS.length - 1)}>
+              <div key={row} className="seat-row" style={{ '--row': i }}>
                 {seats.filter((seat) => seat.startsWith(row)).map((seat, i) => {
                   const taken = seat === OURS || booked.includes(seat);
                   return (
@@ -131,8 +140,8 @@ export default function Seats() {
                     >
                       {seat === OURS && (
                         <>
-                          <i className="first-in-line" data-dot="1.05 1.62" data-arc="0" />
-                          <i className="our-seat" data-dot="1.79 end" data-arc="0.05" />
+                          <i className="first-in-line" data-dot="2.24 2.74" data-arc="0.16" />
+                          <i className="our-seat" data-dot="2.89 end" data-arc="0.05" />
                         </>
                       )}
                     </button>

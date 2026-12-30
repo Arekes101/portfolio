@@ -12,6 +12,9 @@ export const profile = {
   ],
 };
 
+/** The last words of the page. */
+export const farewell = 'Let’s talk';
+
 export const projects = {
   seats: {
     name: 'Seat Booking',
@@ -51,12 +54,14 @@ export const projects = {
   news: {
     name: 'NewsLens',
     summary: 'A news feed that adapts to what you read and says why it picked each story.',
+    text: 'NewsLens learns which topics you care about from what you like, save, skip and spend time on. About one time in ten it moves up a story from another topic, so the feed does not narrow.',
     stack: 'React, Express, MongoDB, Gemini, Ollama',
     repo: 'newslens',
   },
   grind: {
     name: 'GrindLog',
     summary: 'An offline desktop tracker for study plans that you can share as files.',
+    text: 'GrindLog keeps your study plans on your own computer and works offline. When you share a plan, it leaves as a file without your progress.',
     stack: 'JavaScript, Electron',
     repo: 'grindlog',
   },

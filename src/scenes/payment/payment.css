@@ -56,11 +56,6 @@
   margin-top: 1.2rem;
 }
 
-.action.quiet {
-  background: none;
-  box-shadow: inset 0 0 0 2px currentColor;
-}
-
 .slot,
 .coin {
   position: absolute;
@@ -85,6 +80,14 @@
   box-shadow: inset 0 0 0 0.22rem var(--red);
 }
 
+.door-shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* The line a repeat cannot cross. It lights up when one hits it. */
 .guard {
   position: absolute;
@@ -94,9 +97,31 @@
   opacity: 0;
 }
 
+@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+  .payment-view {
+    perspective: 100rem;
+  }
+
+  .sender {
+    transform-origin: 0 50%;
+  }
+
+  .receiver {
+    transform-origin: 100% 50%;
+  }
+}
+
 @media (max-aspect-ratio: 1) {
   .payment-view {
     grid-template: 1fr 1fr / minmax(0, 1fr);
+  }
+
+  .sender {
+    transform-origin: 50% 0;
+  }
+
+  .receiver {
+    transform-origin: 50% 100%;
   }
 
   .half {

@@ -29,7 +29,7 @@ export default function Contact() {
   };
 
   return (
-    <Scene id="contact" className="contact" wipes length={2.3} rest={2.29} turn={1.55} tone="dark" play={play} onTime={onTime} aria-labelledby="contact-title">
+    <Scene id="contact" className="contact" wipes length={2.3} rest={2.29} turn={1.55} tone="red" play={play} onTime={onTime} aria-labelledby="contact-title">
       <div ref={view} className="view contact-view">
         <h2 id="contact-title" className="contact-title">
           <span className="sr-only">Let’s talk</span>

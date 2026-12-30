@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { blend, locate, ramp } from '../src/story/track.js';
+import { blend, catchUp, locate, ramp, tailOf } from '../src/story/track.js';
 
 const stops = [{ start: 0, end: 100 }, { start: 200, end: 200 }, { start: 300, end: 500 }];
 
@@ -40,4 +40,29 @@ test('ramp stops at both ends', () => {
   assert.equal(ramp(5, 10, 20), 0);
   assert.equal(ramp(15, 10, 20), 0.5);
   assert.equal(ramp(50, 10, 20), 1);
+});
+
+test('the rim of a ring changes with its shape, but only between two things that have one', () => {
+  const [ball, lens] = [{ x: 0, y: 0, width: 40, height: 40, round: 20, rim: 20 }, { x: 10, y: 0, width: 100, height: 100, round: 50, rim: 4 }];
+  assert.equal(blend(ball, lens, 0.5).rim, 12);
+  assert.equal(blend(ball, lens, 1).rim, 4);
+  assert.ok(!('rim' in blend({ x: 0, y: 0, width: 40, height: 40, round: 20 }, lens, 0.5)));
+});
+
+test('a follower arrives at the same time at every frame rate', () => {
+  const after = (frames) => {
+    let left = 1;
+    for (let i = 0; i < frames; i += 1) left *= 1 - catchUp(1 / frames, 0.3);
+    return left;
+  };
+  assert.ok(Math.abs(after(30) - after(144)) < 1e-9);
+});
+
+test('a tail starts at a point and is as wide as the dot at its end', () => {
+  const places = Array.from({ length: 6 }, (_, i) => ({ x: i * 10, y: 0 }));
+  const outline = tailOf(places, 8);
+  assert.equal(outline.length, 12);
+  assert.ok(Math.abs(outline[0][1]) < 1e-9 && Math.abs(outline.at(-1)[1]) < 1e-9);
+  assert.equal(Math.abs(outline[5][1] - outline[6][1]), 16);
+  assert.equal(tailOf([{ x: 0, y: 0 }, { x: 0.1, y: 0 }, { x: 0.2, y: 0 }], 8), null);
 });

@@ -37,22 +37,26 @@ html {
   scrollbar-color: var(--red) var(--sand);
 }
 
-html:has(.menu[data-tone='dark']) {
+html[data-tone='dark'] {
   scrollbar-color: var(--red) var(--ink);
 }
 
+html[data-tone='red'] {
+  scrollbar-color: var(--paper) var(--red);
+}
+
 /* The project list scrolls under the menu. */
-.menu[data-tone='list'] {
+html[data-tone='list'] .menu {
   background: var(--sand);
 }
 
-.menu[data-tone='dark'] a,
-.menu[data-tone='split'] .menu-home {
+html:is([data-tone='dark'], [data-tone='red']) .menu a,
+html[data-tone='split'] .menu-home {
   color: var(--paper);
 }
 
 @media (max-aspect-ratio: 1) {
-  .menu[data-tone='split'] a {
+  html[data-tone='split'] .menu a {
     color: var(--paper);
   }
 }

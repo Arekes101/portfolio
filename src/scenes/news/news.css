@@ -1,0 +1,672 @@
+.news .stage,
+.front {
+  background: var(--paper);
+}
+
+.news-view {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(13rem, 19vw);
+  gap: 1.1rem 2.4rem;
+  padding-right: calc(var(--edge) + 1.2rem);
+}
+
+.masthead {
+  grid-column: 1 / -1;
+}
+
+.news .title {
+  font-size: min(4.8vw, 11svh);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dateline {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.2rem 2rem;
+  margin-top: 0.7rem;
+  border-top: 0.24rem solid;
+  padding-top: 0.45rem;
+}
+
+/* The first story is the largest one, and the second one is wider than the rest. */
+.front-page {
+  position: relative;
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.story {
+  --a: var(--ink);
+  --b: var(--paper);
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: start;
+  overflow: hidden;
+  padding: 0.75rem 0.85rem 0.6rem;
+  background: #eaddd5;
+}
+
+.story:first-child {
+  grid-area: 1 / 1 / 3 / 3;
+  align-items: end;
+}
+
+.story:nth-child(2) {
+  grid-column: span 2;
+}
+
+.story h3 {
+  position: relative;
+  width: 64%;
+  font-size: clamp(0.95rem, min(1.18vw, 2.2svh), 1.5rem);
+  font-weight: 700;
+  line-height: 1.16;
+}
+
+.story:nth-child(2) h3 {
+  width: 60%;
+  font-size: clamp(1.1rem, min(1.8vw, 3.2svh), 2.3rem);
+}
+
+.story:first-child h3 {
+  width: 62%;
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.4rem, min(2.5vw, 4.6svh), 3.3rem);
+  line-height: 1.08;
+}
+
+.story h3 button {
+  border: 0;
+  padding: 0;
+  background: none;
+  text-align: left;
+}
+
+/* The whole card can be pressed. */
+.story h3 button::after {
+  position: absolute;
+  inset: -4rem -100% -20rem -4rem;
+  content: '';
+}
+
+.story h3 button:focus-visible {
+  outline: none;
+}
+
+.story:has(h3 button:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.picture {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.7rem;
+  width: 32%;
+  height: calc(100% - 3rem);
+}
+
+.story:nth-child(2) .picture {
+  width: 34%;
+}
+
+.story:first-child .picture {
+  top: 1.1rem;
+  right: 1.1rem;
+  width: 37%;
+  height: 52%;
+}
+
+.picture .a {
+  fill: var(--a);
+}
+
+.picture .b {
+  fill: var(--b);
+}
+
+.picture :is(.line, .ring, .beat) {
+  fill: none;
+  stroke: var(--b);
+  stroke-width: 6;
+}
+
+.picture .line {
+  stroke: var(--a);
+}
+
+.story:is([data-topic='science'], [data-topic='entertainment']) {
+  --a: var(--sand);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.story:is([data-topic='technology'], [data-topic='world']) {
+  background: #a98e7e;
+}
+
+.story:is([data-topic='sports'], [data-topic='business']) {
+  background: var(--sand);
+}
+
+.story-foot {
+  position: relative;
+  grid-row: -2;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: clamp(0.8rem, min(0.95vw, 1.75svh), 1.2rem);
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.story-foot span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skip {
+  margin: -0.4em -0.5em -0.3em;
+  border: 0;
+  padding: 0.4em 0.5em 0.3em;
+  background: none;
+  text-decoration: underline 0.08em;
+  text-underline-offset: 0.2em;
+  pointer-events: auto;
+}
+
+.reason,
+.why {
+  display: none;
+}
+
+/* What NewsLens has learned. The thin line marks the weight that every topic starts with. */
+.learned {
+  display: grid;
+  align-content: space-between;
+  gap: 0.6rem;
+  font-size: clamp(0.85rem, min(1.1vw, 2.05svh), 1.35rem);
+}
+
+.learned h3 {
+  font-size: 1.2em;
+  line-height: 1.2;
+}
+
+.learned dl {
+  display: grid;
+  gap: 0.75em;
+}
+
+.learned dl > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  line-height: 1.25;
+}
+
+.learned [data-current] {
+  font-weight: 800;
+}
+
+.learned dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.weight {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 0.5em;
+  margin-top: 0.15em;
+  background: linear-gradient(currentColor, currentColor) calc(var(--start) * 100%) 0 / 1.5px 100% no-repeat;
+}
+
+.weight::before {
+  position: absolute;
+  inset: 0;
+  background: #85695a;
+  transform: scaleX(var(--weight));
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1), background-color 0.2s;
+  content: '';
+}
+
+[data-current] .weight::before {
+  background: var(--ink);
+}
+
+.news-foot {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 2.1fr;
+  gap: 1rem 4vw;
+  align-items: end;
+}
+
+.news .project-text {
+  max-width: 92ch;
+  margin-top: 0;
+}
+
+.news .project-stack {
+  display: inline;
+  margin-right: 1em;
+}
+
+/* The same page as NewsLens sees it. The lens uncovers a round piece of it. */
+.glass,
+.seen {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+.glass {
+  overflow: hidden;
+  background: var(--ink);
+  clip-path: circle(0);
+  color: var(--paper);
+  pointer-events: none;
+}
+
+.glass .front-page {
+  position: absolute;
+}
+
+.glass .story {
+  background: var(--ink) !important;
+  box-shadow: inset 0 0 0 1px #6d5c52;
+  color: var(--paper);
+}
+
+.glass .picture :is(path, circle, ellipse) {
+  fill: none;
+  stroke: #6d5c52;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  width: min(100%, 11.4rem);
+  padding: 0.4rem 0.3rem 1.8rem;
+  font-size: clamp(0.8rem, min(0.98vw, 1.8svh), 1.2rem);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.note strong {
+  font-family: var(--display);
+  font-size: 2.5em;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.stay {
+  width: 70%;
+  height: 2px;
+  background: var(--paper);
+  transform: scaleX(0);
+}
+
+.pin,
+.lens-place {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.pin {
+  top: calc(50% - 1.5vw);
+  left: calc(50% - 1.5vw);
+  width: 3vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.lens-place {
+  width: 0;
+  pointer-events: none;
+}
+
+.lens {
+  --size: min(16vw, 30svh);
+  position: absolute;
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.lens.closed {
+  --size: min(2.6vw, 4.4svh);
+}
+
+.lens-handle {
+  --size: min(16vw, 30svh);
+  position: absolute;
+  top: calc(var(--size) * -0.05);
+  left: calc(var(--size) * 0.485);
+  width: calc(var(--size) * 0.62);
+  height: calc(var(--size) * 0.1);
+  background: linear-gradient(var(--ink), var(--ink)) 100% 0 / 78% 100% no-repeat, linear-gradient(var(--wood, #a98e7e), var(--wood, #a98e7e)) 0 50% / 30% 60% no-repeat;
+  transform-origin: calc(var(--size) * -0.485) 50%;
+}
+
+/* The paper is folded in quarters. Each of them gets a copy of the page. */
+.folded {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+  .news .stage {
+    background: none;
+    perspective: 110rem;
+  }
+
+  .front {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+
+  .folded {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+    transform-style: preserve-3d;
+  }
+
+  .fold-left,
+  .fold-right {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+
+  .fold-right {
+    left: 50%;
+    transform-origin: 0 50%;
+  }
+
+  .fold-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    transform-origin: 50% 100%;
+    transform-style: preserve-3d;
+  }
+
+  .quarter,
+  .back-page {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+
+  .low {
+    top: 50%;
+    height: 50%;
+  }
+
+  .quarter .front {
+    inset: auto;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    opacity: 1 !important; /* the page itself is already hidden when it is copied */
+    will-change: auto;
+  }
+
+  .low .front {
+    top: -100%;
+  }
+
+  .fold-right .quarter .front {
+    left: -100%;
+  }
+
+  .back-page {
+    background:
+      linear-gradient(90deg, #ecdfd7 1.2rem, transparent 0 calc(100% - 1.2rem), #ecdfd7 0) 0 0 / 14rem 100%,
+      repeating-linear-gradient(#ecdfd7 0 0.75rem, #d3c0b4 0 1rem);
+  }
+
+  .back-page.top {
+    transform: rotateX(180deg);
+  }
+
+  .back-page.low {
+    transform: rotateY(180deg);
+  }
+}
+
+@media (max-aspect-ratio: 1) {
+  .news-view {
+    grid-template: auto minmax(0, 1fr) auto auto auto / minmax(0, 1fr);
+    gap: 1.2svh;
+    padding-right: var(--edge);
+  }
+
+  .news .title {
+    font-size: min(8vw, 4.6svh);
+    white-space: normal;
+  }
+
+  .dateline {
+    display: grid;
+    margin-top: 0.4rem;
+    padding-top: 0.3rem;
+    font-size: 0.86em;
+    line-height: 1.25;
+  }
+
+  .front-page {
+    grid-template: 1.5fr repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .story {
+    padding: 0.4rem 0.5rem 0.35rem;
+  }
+
+  .story:first-child {
+    grid-area: 1 / 1 / 2 / 3;
+    align-items: start;
+  }
+
+  .story:nth-child(2) {
+    grid-column: auto;
+  }
+
+  .story:nth-child(n + 6) {
+    display: none;
+  }
+
+  .story h3,
+  .story:nth-child(2) h3 {
+    width: 100%;
+    font-size: clamp(0.82rem, 1.95svh, 1.4rem);
+    line-height: 1.14;
+  }
+
+  .story:first-child h3 {
+    width: 64%;
+    font-size: clamp(1.1rem, 2.6svh, 2.1rem);
+  }
+
+  .story:not(:first-child) .picture {
+    display: none;
+  }
+
+  .story:first-child .picture {
+    top: 0.5rem;
+    right: 0.6rem;
+    width: 34%;
+    height: calc(100% - 2.4rem);
+  }
+
+  /* The lens is too small for the reason here, so that is written below the page. */
+  .why {
+    display: block;
+    min-height: 2.6em;
+    font-size: 0.94em;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .note {
+    width: 6rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .note span {
+    display: none;
+  }
+
+  .learned h3 {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .learned dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35em 1.4rem;
+  }
+
+  .learned p,
+  .news .project-stack,
+  .news-foot .narration span {
+    display: none;
+  }
+
+  .news-foot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+
+  .news .project-text p:first-child {
+    display: inline;
+    margin-right: 0.6em;
+  }
+
+  .pin {
+    top: calc(50% - 0.7rem);
+    left: calc(50% - 0.7rem);
+    width: 1.4rem;
+  }
+
+  .lens,
+  .lens-handle {
+    --size: min(32vw, 17svh);
+  }
+
+  .lens.closed {
+    --size: 1.2rem;
+  }
+}
+
+@media (max-aspect-ratio: 1) and (min-width: 600px) {
+  .story h3,
+  .story:nth-child(2) h3 {
+    width: 62%;
+    font-size: min(2.1svh, 3vw);
+  }
+
+  .story:first-child h3 {
+    font-size: min(3.6svh, 5vw);
+  }
+
+  .story:not(:first-child) .picture {
+    display: block;
+  }
+}
+
+@media (max-aspect-ratio: 1) and (max-height: 720px) {
+  .learned,
+  .news-foot .narration {
+    display: none;
+  }
+}
+
+/* Without the story each story says why it is there. */
+@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+  .news-view {
+    grid-template: none / minmax(0, 1fr);
+  }
+
+  .front-page {
+    grid-template: none / repeat(auto-fill, minmax(17rem, 1fr));
+  }
+
+  .story,
+  .story:first-child,
+  .story:nth-child(2) {
+    display: grid;
+    grid-area: auto;
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    gap: 0.5rem;
+  }
+
+  .story:nth-child(n) h3 {
+    width: 64%;
+    min-height: 5rem;
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .story:nth-child(n) .picture {
+    top: 0.75rem;
+    display: block;
+    width: 28%;
+    height: 5rem;
+  }
+
+  .reason {
+    display: block;
+    font-size: 0.9em;
+    line-height: 1.3;
+  }
+
+  .learned {
+    display: grid;
+    max-width: 30rem;
+  }
+
+  .learned p span {
+    display: none;
+  }
+
+  .news-foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .glass,
+  .lens-place,
+  .pin {
+    display: none;
+  }
+}

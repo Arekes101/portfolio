@@ -35,9 +35,35 @@
 }
 
 .house {
-  --seat: min(4.25vw, 8.4svh, 5rem);
+  --seat: min(4.1vw, 7.6svh, 5rem);
   display: grid;
   gap: calc(var(--seat) * 0.2);
+}
+
+.podium {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(var(--seat) * 0.6);
+  margin-bottom: calc(var(--seat) * 0.36);
+  background: var(--sand);
+  color: var(--ink);
+  font-size: 0.9em;
+  font-weight: 650;
+}
+
+.podium-corner,
+.on-stage {
+  position: absolute;
+}
+
+.on-stage {
+  bottom: 30%;
+  left: calc(50% - 0.9rem);
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--red);
 }
 
 .seat-row {
@@ -98,6 +124,54 @@
   pointer-events: none;
 }
 
+/*
+ * The seats are a room before they are a map. `--crane` is 1 in the back row, looking at the stage, and 0 above the
+ * house, where you look straight down on it.
+ */
+@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+  .seats-map {
+    --crane: 0;
+    perspective: 58rem;
+    perspective-origin: 50% calc(50% - var(--crane) * 40%);
+    transform: translate(calc(var(--crane) * -23.9vw), calc(var(--crane) * 7svh)) scale(calc(1 + var(--crane) * 0.75));
+  }
+
+  .house,
+  .seat-row,
+  .seat {
+    transform-style: preserve-3d;
+  }
+
+  .house {
+    transform: rotateX(calc(var(--crane) * 66deg));
+  }
+
+  /* Each row sits higher than the one in front of it. */
+  .seat-row {
+    transform: translateZ(calc(var(--crane) * var(--row) * var(--seat) * 0.32));
+  }
+
+  /* The back of a seat stands upright, so from above it cannot be seen. */
+  .seat::after {
+    content: '';
+    position: absolute;
+    inset: 0 3%;
+    border-radius: 30% 30% 0 0;
+    background: #57504b;
+    transform: rotateX(-90deg);
+    transform-origin: 50% 100%;
+    pointer-events: none;
+  }
+
+  .seat.taken::after {
+    background: #bda394;
+  }
+
+  .seats-status {
+    opacity: calc(1 - var(--crane) * 3);
+  }
+}
+
 .seats-narration {
   align-self: end;
 }
@@ -119,6 +193,7 @@
   .seats-map {
     grid-column: 1;
     grid-row: 2;
+    transform: scale(calc(1 + var(--crane, 0) * 0.16));
   }
 
   .seats-status {
@@ -126,7 +201,7 @@
   }
 
   .house {
-    --seat: min(8.6vw, 4.3svh, 4.4rem);
+    --seat: min(8.6vw, 3.9svh, 4.4rem);
   }
 
   .seats .project-text,

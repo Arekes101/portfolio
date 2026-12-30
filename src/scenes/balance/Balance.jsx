@@ -17,6 +17,12 @@ const MARKET = [
   [2.2, [40, 22, 38]],
   [2.6, TARGETS],
 ];
+/** The ranges of hills that the scene brings along, the farthest first. */
+const CRESTS = [
+  'M0 100V30L120 62 250 8 330 40 420 18 560 66 700 4 790 44 880 22 1000 58V100Z',
+  'M0 100V74L90 40 190 76 340 28 470 72 610 36 720 78 860 30 1000 70V100Z',
+  'M0 100V60C125 60 125 0 250 0S375 70 500 70 625 20 750 20 875 60 1000 60V100Z',
+];
 /** `level` is where the level line is, `point` how far the ground rises for each point above the target. Both are parts of its height. */
 const WIDE = { level: 0.44, point: 0.0095 };
 const TALL = { level: 0.38, point: 0.0095 };
@@ -117,17 +123,22 @@ export default function Balance() {
     gsap.to(state.current.shares, { endArray: TARGETS, duration: isStory() ? 1.4 : 0, ease: 'elastic.out(1, 0.5)', onUpdate: changed, onComplete: changed });
   };
 
+  // Three ranges of hills come up one behind the other, the farthest first. They sink into the ground of the scene when
+  // it has filled the window.
   const play = (timeline) => {
     timeline
-      .to('.crest', { scaleY: 0, duration: 0.35 }, 0.65)
+      .fromTo('.crest', { yPercent: (i) => 62 - i * 31 }, { yPercent: 0, duration: 0.5, ease: 'power1.out' }, 0)
+      .to('.crest', { scaleY: 0, duration: 0.36, stagger: 0.03 }, 0.58)
       .from('.balance-more', { ...HIDDEN, y: 30, duration: 0.25 }, 1.9);
   };
 
   return (
     <Scene id="balance" className="balance" length={4} rest={2.85} tone="light" play={play} onFrame={onFrame} aria-labelledby="balance-title">
-      <svg className="crest" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 100V60C125 60 125 0 250 0S375 70 500 70 625 20 750 20 875 60 1000 60V100Z" />
-      </svg>
+      <div className="crests" aria-hidden="true">
+        {CRESTS.map((path) => (
+          <svg key={path} className="crest" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d={path} /></svg>
+        ))}
+      </div>
       <div className="view balance-view">
         <div className="balance-words">
           <h2 id="balance-title" className="title">Markets move. The plan doesn’t</h2>

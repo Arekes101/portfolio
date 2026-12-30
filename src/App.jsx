@@ -1,10 +1,14 @@
 import { useEffect } from 'react';
 import Nav from './components/Nav.jsx';
+import Rail from './components/Rail.jsx';
 import Arcade from './scenes/arcade/Arcade.jsx';
 import Balance from './scenes/balance/Balance.jsx';
 import Contact from './scenes/contact/Contact.jsx';
+import Journey from './scenes/journey/Journey.jsx';
+import News from './scenes/news/News.jsx';
 import Opening from './scenes/opening/Opening.jsx';
 import Payment from './scenes/payment/Payment.jsx';
+import Plan from './scenes/plan/Plan.jsx';
 import Practice from './scenes/practice/Practice.jsx';
 import { useLeetCode } from './scenes/practice/useLeetCode.js';
 import Projects from './scenes/projects/Projects.jsx';
@@ -39,12 +43,16 @@ export default function App() {
         <Seats />
         <Search />
         <Payment />
+        <Journey />
         <Balance />
         <Arcade />
+        <News />
+        <Plan />
         <Practice key={`${leetCode.updated} ${Object.keys(leetCode.days).length}`} leetCode={leetCode} />
         <Projects />
         <Contact />
       </main>
+      {story && <Rail />}
       {story && <Dot />}
     </>
   );
