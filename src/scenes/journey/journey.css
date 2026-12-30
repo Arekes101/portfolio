@@ -232,9 +232,15 @@
 }
 
 @media (max-aspect-ratio: 1) and (prefers-reduced-motion: reduce) {
+  .journey .stage {
+    display: flex;
+    flex-direction: column;
+  }
+
   .course-map {
     float: none;
+    order: 1;
     width: calc(100% - 2 * var(--edge));
-    margin: var(--nav) var(--edge) 0;
+    margin: 0 var(--edge) var(--nav);
   }
 }

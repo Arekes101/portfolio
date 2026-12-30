@@ -204,7 +204,7 @@
   .land {
     position: relative;
     inset: 0;
-    height: 27rem;
+    height: 32rem;
     margin: 2rem calc(var(--edge) * -1) 0;
   }
 

@@ -30,6 +30,7 @@ export default function Arcade() {
   const game = useRef(null);
   const shards = useRef([]);
   const eye = useRef(null);
+  const drawn = useRef('');
   const keys = useRef(0);
   const [phase, setPhase] = useState('ready');
   const [cleared, setCleared] = useState(0);
@@ -41,6 +42,7 @@ export default function Arcade() {
   const setUp = () => {
     const { offsetWidth: width, offsetHeight: height } = court.current;
     const paddle = court.current.querySelector('.paddle');
+    paddle.style.width = ''; // it may still be as wide as Docker made it
     game.current = createGame({
       width,
       height,
@@ -74,9 +76,17 @@ export default function Arcade() {
     eye.current.x += (red.x - eye.current.x) * step;
     eye.current.y += (red.y - eye.current.y) * step;
     const shifts = bricks().map(({ parentElement: row }) => (gsap.getProperty(row, 'xPercent') / 100) * row.offsetWidth);
+
+    // Between two rounds nothing moves, and then the picture can stay as it is.
+    const { width, height, bricks: wall } = game.current;
+    const places = [width, height, paddle.x, paddle.width, red.x, red.y, eye.current.x, eye.current.y, ...shifts].map((value) => value.toFixed(1));
+    const picture = [now, shards.current.length, wall.filter(({ standing }) => standing).length, ...places].join();
+    if (picture === drawn.current && now !== 'playing' && !shards.current.length) return;
+    drawn.current = picture;
+
     drawCourt(canvas.current, {
       eye: eye.current,
-      bricks: game.current.bricks.map((brick, i) => ({ ...brick, x: brick.x + shifts[i] })).filter(({ standing }) => standing), // rows come in from the side
+      bricks: wall.map((brick, i) => ({ ...brick, x: brick.x + shifts[i] })).filter(({ standing }) => standing), // rows come in from the side
       paddle: { x: paddle.x - paddle.width / 2, y: paddle.y, width: paddle.width, height: court.current.querySelector('.paddle').offsetHeight, tone: 'paper' },
       shards: shards.current,
       balls: others,

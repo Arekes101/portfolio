@@ -16,6 +16,7 @@ import Search from './scenes/search/Search.jsx';
 import Seats from './scenes/seats/Seats.jsx';
 import { reveal } from './story/conductor.js';
 import Dot from './story/Dot.jsx';
+import { keepPlace } from './story/place.js';
 import { useParallax } from './story/useParallax.js';
 import { useStory } from './story/useStory.js';
 
@@ -24,6 +25,7 @@ export default function App() {
   const leetCode = useLeetCode();
   const year = `${leetCode.updated} ${Object.keys(leetCode.days).length}`; // the scenes that show it start afresh with new numbers
   useParallax(story);
+  useEffect(keepPlace, []);
 
   // A link such as /#projects opens the scene, which did not exist yet when the browser looked for it.
   useEffect(() => {

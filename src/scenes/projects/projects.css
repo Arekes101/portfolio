@@ -325,4 +325,17 @@
     column-gap: 4vw;
     align-content: center;
   }
+
+  /* A narrow window has no room for a long name beside the picture. */
+  @media (max-aspect-ratio: 1) {
+    .project h3 {
+      grid-column: 1 / -1;
+      margin-bottom: 0.3rem;
+    }
+
+    .paper {
+      grid-row: 2 / span 2;
+      align-self: start;
+    }
+  }
 }

@@ -25,6 +25,12 @@ export const remeasure = () => {
   stale = true;
 };
 
+/** Goes on from the scroll position at once, without playing the way there. */
+export const settle = () => {
+  position = window.scrollY;
+  stale = true;
+};
+
 function measure() {
   const stage = document.querySelector('.stage');
   if (!stage) return;

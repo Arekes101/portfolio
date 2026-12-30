@@ -201,7 +201,7 @@ export default function Practice({ leetCode }) {
       });
     }
     const spot = model.current.world.spot(place, 0.66);
-    gsap.set(anchor.current, { x: spot.x - spot.size / 2, y: spot.y - spot.size / 2, width: spot.size, height: spot.size });
+    if (anchor.current) gsap.set(anchor.current, { x: spot.x - spot.size / 2, y: spot.y - spot.size / 2, width: spot.size, height: spot.size });
   };
 
   /** The ball jumps to a day, and the ring brings that day to the front. */
