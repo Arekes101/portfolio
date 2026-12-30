@@ -45,11 +45,6 @@ html[data-tone='red'] {
   scrollbar-color: var(--paper) var(--red);
 }
 
-/* The project list scrolls under the menu. */
-html[data-tone='list'] .menu {
-  background: var(--sand);
-}
-
 html:is([data-tone='dark'], [data-tone='red']) .menu a,
 html[data-tone='split'] .menu-home {
   color: var(--paper);

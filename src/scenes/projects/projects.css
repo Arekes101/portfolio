@@ -1,96 +1,310 @@
-.projects .stage {
+.projects-view {
   background: var(--sand);
 }
 
-.projects-view {
-  padding: calc(var(--nav) + 2.5rem) var(--edge) var(--edge);
+.projects .title {
+  margin-block: 1rem 1.4rem;
+}
+
+.projects-name {
+  display: block;
 }
 
 .project-list {
   position: relative;
-  margin-block: 2.4rem 3rem;
+  padding-bottom: 1.2rem;
 }
 
-.project a {
+.project {
   position: relative;
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 0.4rem 4vw;
-  align-items: center;
-  padding-block: 1.05rem 1.15rem;
-  scroll-margin-block: var(--nav);
-  text-decoration: none;
+  padding-block: 0.85rem 0.95rem;
 }
 
 .project h3 {
   font-family: var(--display);
-  font-size: clamp(1.45rem, 3.5vw, 4.2rem);
+  font-size: clamp(1.4rem, 2.9vw, 3.6rem);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.1;
   transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 
-.project .project-stack {
-  display: block;
-  margin-block: 0.15rem 0;
+.project a {
+  scroll-margin-block: calc(var(--nav) + 1rem);
+}
+
+.project h3 a {
+  text-decoration: none;
+}
+
+/* The whole row leads to the code. */
+.project h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.project h3 a:is(:hover, :focus-visible) {
+  text-decoration: underline 0.06em;
+  text-underline-offset: 0.12em;
+}
+
+.project h3 a:focus-visible {
+  outline: 0;
+}
+
+.project h3 a:focus-visible::after {
+  outline: 3px solid currentColor;
+}
+
+.project-made {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.project-made .project-stack {
+  display: inline; /* also on small phones, where the other scenes have no room for it */
+  margin: 0;
+}
+
+.project-made a {
+  position: relative;
 }
 
 .bullet-place,
 .bullet {
   position: absolute;
   left: 0;
-  width: clamp(0.8rem, 1.5vw, 1.7rem);
-  aspect-ratio: 1;
+  width: clamp(0.8rem, 1.45vw, 1.7rem);
+}
+
+.bullet-place {
+  top: calc(0.85rem + clamp(1.4rem, 2.9vw, 3.6rem) * 0.55);
+  height: 0;
 }
 
 .bullet {
   top: 0;
-  border-radius: 50%;
   background: var(--red);
 }
 
 .active h3 {
-  transform: translateX(clamp(1.5rem, 2.8vw, 3.2rem));
+  transform: translateX(clamp(1.5rem, 2.6vw, 3.2rem));
 }
 
-.project a:hover h3,
-.project a:focus-visible h3 {
-  text-decoration: underline 0.06em;
-  text-underline-offset: 0.12em;
+.drum-room {
+  --face: min(19vw, 34svh);
+  --wide: calc(var(--face) * 1.7333);
+  --radius: calc(var(--face) * 1.0383); /* from the middle of a drum with seven sides to a side */
+  --corner: calc(var(--face) * 1.1524); /* and to an edge */
+}
+
+.street,
+.bullet-holder {
+  display: none;
+}
+
+/* The picture of a project when nothing moves. */
+.paper {
+  position: relative;
+  grid-row: 1 / span 4;
+  grid-column: 2;
+  width: clamp(8rem, 22vw, 17rem);
+  aspect-ratio: 520 / 300;
+  overflow: hidden;
+}
+
+.paper svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 @media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
-  .scene.projects {
-    height: calc(var(--tall, 100lvh) + 100lvh);
+  .projects-view {
+    display: grid;
+    grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 3vw;
+    align-content: start;
+    height: 100lvh;
+    padding-bottom: 0;
   }
 
-  .projects .stage {
-    top: min(0px, calc(100lvh - var(--tall, 100lvh)));
-    height: auto;
-    min-height: 100lvh;
+  .projects :is(.title, .project-list) {
+    grid-column: 1;
+    translate: 0 var(--passed, 0);
   }
-}
 
-@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+  /* The list passes under the menu. */
+  .projects-view::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: var(--nav);
+    background: var(--sand);
+  }
+
+  .projects .narration {
+    position: absolute;
+    right: var(--edge);
+    bottom: calc(var(--edge) + 100lvh - 100svh);
+  }
+
+  /* The skyline: the page in front, and two behind it. */
+  .street {
+    position: absolute;
+    inset: 0 0 auto;
+    display: block;
+    height: 100lvh;
+    background: #c3aa9b;
+  }
+
+  .street.far {
+    background: var(--wood, #a98e7e);
+  }
+
   .bullet-holder {
-    display: none;
+    display: block;
+  }
+
+  .drum-room {
+    position: absolute;
+    top: 0;
+    right: calc(var(--edge) + 1.2vw);
+    display: grid;
+    width: 40vw;
+    height: 100svh;
+    place-items: center;
+    perspective: 1300px;
+    perspective-origin: -12% 46%;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .drum-room:active {
+    cursor: grabbing;
+  }
+
+  .drum,
+  .drum-shadow {
+    grid-area: 1 / 1;
+    width: var(--wide);
+    height: var(--face);
+  }
+
+  /* A flat shadow on the page, as under everything that stands on it. */
+  .drum-shadow {
+    height: calc(var(--corner) * 1.94);
+    background: #bda394;
+    transform: translate(calc(5.5% + var(--away, 0) * 60vw), 4%) skewY(1.5deg);
+  }
+
+  .drum {
+    position: relative;
+    transform: translateZ(calc(-1 * var(--radius))) translateX(calc(var(--away, 1) * 62vw)) rotateX(calc(var(--look-y, 0) * -5deg)) rotateY(calc(var(--look-x, 0) * 9deg))
+      rotateX(var(--turn, 0deg));
+    transform-style: preserve-3d;
+  }
+
+  .side {
+    position: absolute;
+    inset: 0;
+    transform: rotateX(calc(var(--side) * -51.42857deg)) translateZ(var(--radius));
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+  }
+
+  .side-back,
+  .side svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    filter: brightness(var(--light, 1));
+  }
+
+  .side svg {
+    overflow: visible;
+    transform: translateZ(calc(var(--layer) * var(--open, 1) * var(--face) * 0.068));
+    filter: brightness(var(--light, 1)) drop-shadow(0 calc(var(--face) * 0.02) 0 rgb(23 22 21 / 16%));
+  }
+
+  .cap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--corner) * 2);
+    height: calc(var(--corner) * 2);
+    margin: calc(var(--corner) * -1);
+    background: radial-gradient(circle, var(--ink) 9%, transparent 9.6%), radial-gradient(circle, #7d675a 58%, #6f5b4f 58.6%);
+    clip-path: polygon(95.05% 71.69%, 61.13% 98.75%, 18.83% 89.09%, 0 50%, 18.83% 10.91%, 61.13% 1.25%, 95.05% 28.31%);
+    transform: rotateY(-90deg) translateZ(calc(var(--wide) / 2));
+  }
+
+  .cap.right {
+    transform: rotateY(90deg) translateZ(calc(var(--wide) / 2)) scaleX(-1);
   }
 }
 
 @media (max-aspect-ratio: 1) {
-  .projects-view {
-    padding-top: calc(var(--nav) + 1rem);
-  }
-
-  .project a {
-    grid-template-columns: minmax(0, 1fr);
+  .projects .title {
+    margin-block: 1rem 0.6rem;
   }
 
   .project h3 {
-    font-size: clamp(1.35rem, 6.6vw, 3rem);
+    font-size: clamp(1.35rem, 6.2vw, 3rem);
   }
 
   .bullet-place {
-    top: 1.5rem;
+    top: calc(0.85rem + clamp(1.35rem, 6.2vw, 3rem) * 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 480px) and (max-aspect-ratio: 1) {
+  /* The title and the drum stay, and the list passes below them. */
+  .projects-view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects .title {
+    z-index: 2;
+    margin: 0 calc(var(--edge) * -1);
+    padding: 0.4rem var(--edge) 0;
+    background: var(--sand);
+    translate: none;
+  }
+
+  .drum-room {
+    --face: min(15.5svh, 40vw);
+    position: relative;
+    z-index: 2;
+    right: 0;
+    width: auto;
+    height: 27svh;
+    margin-inline: calc(var(--edge) * -1);
+    background: var(--sand);
+    overflow: clip;
+  }
+
+  .project-list {
+    padding-top: 0.4rem;
+  }
+
+  .projects .narration {
+    display: none;
+  }
+}
+
+@media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 4vw;
+    align-content: center;
   }
 }

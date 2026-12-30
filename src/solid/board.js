@@ -22,7 +22,7 @@ function trace(context, points) {
  */
 export function createBoard(canvas, cast, { shadow, depth = 0.34 }) {
   const context = canvas.getContext('2d');
-  const players = cast.map(({ letter, ...rest }) => ({ glyph: glyphs[letter], pose: standing(), ...rest }));
+  const players = cast.map(({ letter, ...rest }) => ({ glyph: glyphs[letter], pose: standing(), ...rest })); // or a glyph of its own
   let size = null;
   let drawn = '';
 

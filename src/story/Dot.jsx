@@ -5,7 +5,8 @@ import { blend, clamp, locate, tailOf } from './track.js';
 
 const TAIL = 110; // milliseconds that the tail reaches back
 
-function boxOf({ anchor, radius, ring }) {
+function boxOf({ anchor, radius, ring, live }) {
+  if (live) [radius, ring] = [anchor.style.borderRadius || radius, Number(anchor.dataset.ring ?? 0)];
   let { left, top, width, height } = anchor.getBoundingClientRect();
   const [x, y] = [left + width / 2, top + height / 2];
   const whole = Math.max(width, height);
@@ -19,8 +20,9 @@ function boxOf({ anchor, radius, ring }) {
  * The red dot. Elements with a `data-dot="start end"` attribute are its stops: from `start` to `end`, in scene time,
  * the dot takes their exact place, size, corners and colour. An end of "end" is when the next scene arrives.
  * Between two stops the dot flies, `data-arc` screens high, or drops if the second has `data-fall`.
- * At a stop with `data-ring` it opens into a ring, whose rim is that part of its width. At a stop with `data-ghost` it
- * cannot be seen, because the scene draws it itself.
+ * At a stop with `data-ring` it opens into a ring, whose rim is that part of its width. A stop with `data-live` can
+ * change its corners and its ring while it holds the dot. At a stop with `data-ghost` the dot cannot be seen, because
+ * the scene draws it itself.
  */
 export default function Dot() {
   const element = useRef(null);

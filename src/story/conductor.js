@@ -49,6 +49,7 @@ function measure() {
         fall: 'fall' in dataset,
         ghost: 'ghost' in dataset,
         ring: Number(dataset.ring ?? 0),
+        live: 'live' in dataset,
         color,
         radius,
       });

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { blend, catchUp, locate, ramp, tailOf } from '../src/story/track.js';
+import { blend, catchUp, locate, ramp, spring, tailOf } from '../src/story/track.js';
 
 const stops = [{ start: 0, end: 100 }, { start: 200, end: 200 }, { start: 300, end: 500 }];
 
@@ -65,4 +65,12 @@ test('a tail starts at a point and is as wide as the dot at its end', () => {
   assert.ok(Math.abs(outline[0][1]) < 1e-9 && Math.abs(outline.at(-1)[1]) < 1e-9);
   assert.equal(Math.abs(outline[5][1] - outline[6][1]), 16);
   assert.equal(tailOf([{ x: 0, y: 0 }, { x: 0.1, y: 0 }, { x: 0.2, y: 0 }], 8), null);
+});
+
+test('a spring reaches its goal, also when frames are long', () => {
+  for (const frame of [1 / 120, 1 / 60, 0.1]) {
+    let it = { at: 0, speed: 0 };
+    for (let seconds = 0; seconds < 3; seconds += frame) it = spring(it, 5, frame, 130, 17);
+    assert.ok(Math.abs(it.at - 5) < 0.001 && Math.abs(it.speed) < 0.01, `after frames of ${frame} seconds it is at ${it.at}`);
+  }
 });

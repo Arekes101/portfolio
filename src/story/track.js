@@ -6,6 +6,20 @@ export const smooth = (t) => t * t * (3 - 2 * t);
 /** How much of a gap closes in `seconds` when something follows a goal with this delay. The same at every frame rate. */
 export const catchUp = (seconds, delay) => 1 - Math.exp(-seconds / delay);
 
+/**
+ * Moves something with `at` and `speed` towards a goal, as if a spring pulled it. A high `damping` stops it from
+ * swinging past the goal. Long frames are cut into short steps, because a spring that takes big steps flies away.
+ */
+export function spring({ at, speed }, goal, seconds, stiffness, damping) {
+  const steps = Math.max(1, Math.ceil(seconds / 0.008));
+  const step = seconds / steps;
+  for (let i = 0; i < steps; i += 1) {
+    speed += ((goal - at) * stiffness - speed * damping) * step;
+    at += speed * step;
+  }
+  return { at, speed };
+}
+
 /** Not `visibility`: the Tab key and screen readers must still find what has not appeared yet. */
 export const HIDDEN = { opacity: 0, pointerEvents: 'none' };
 

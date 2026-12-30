@@ -22,6 +22,7 @@ import { useStory } from './story/useStory.js';
 export default function App() {
   const story = useStory();
   const leetCode = useLeetCode();
+  const year = `${leetCode.updated} ${Object.keys(leetCode.days).length}`; // the scenes that show it start afresh with new numbers
   useParallax(story);
 
   // A link such as /#projects opens the scene, which did not exist yet when the browser looked for it.
@@ -48,8 +49,8 @@ export default function App() {
         <Arcade />
         <News />
         <Plan />
-        <Practice key={`${leetCode.updated} ${Object.keys(leetCode.days).length}`} leetCode={leetCode} />
-        <Projects />
+        <Practice key={`calendar ${year}`} leetCode={leetCode} />
+        <Projects key={`skyline ${year}`} leetCode={leetCode} />
         <Contact />
       </main>
       {story && <Rail />}

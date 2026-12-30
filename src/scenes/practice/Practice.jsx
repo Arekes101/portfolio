@@ -168,16 +168,18 @@ export default function Practice({ leetCode }) {
     if (!turn.held) turn.speed *= 1 - catchUp(seconds, 0.4);
     const rise = ramp(time, ...RISE);
     const around = (-angleOf(now.cells[latest].week, weeks) + turn.angle + ramp(time, RISE[1], END) * 0.5) * smooth(ramp(rise, 0.15, 1));
-    const city = cityAt(now.cells, weeks, rise, around);
+    const towers = cityAt(now.cells, weeks, rise, around);
 
     ball.t = Math.min(1, ball.t + seconds / 0.7);
-    const top = (i) => ({ x: city[i].x, y: city[i].height + 0.66, z: city[i].z });
+    const top = (i) => ({ x: towers[i].x, y: towers[i].height + 0.66, z: towers[i].z });
     const place = hopAt(top(ball.from), top(ball.to), ball.t);
 
     const k = smooth(rise);
     const day = smooth(ramp(time, RISE[0], RISE[0] + 0.5));
     const flat = { look: [0, 0, 0], azimuth: 0, elevation: 90, span: Math.min(page.width, page.height) / now.unit };
-    const shot = mixShots(flat, { look: [0, 1.4, -ringOf(weeks)], azimuth: -16, elevation: portrait ? 36 : 33, span: portrait ? 34 : 28 }, k);
+    const city = { look: [0, 1.4, -ringOf(weeks)], azimuth: -16, elevation: portrait ? 36 : 33, span: portrait ? 34 : 28 };
+    // At the end you go down to the street, where the city is a skyline like the one that comes up in front of it.
+    const shot = mixShots(mixShots(flat, city, k), { ...city, azimuth: 12, elevation: 5, span: city.span + 3 }, smooth(ramp(time, END - 0.1, LENGTH - 0.2)));
     const room = mixRooms(page, boxOf(view.current.querySelector('.city-room')), k);
 
     if (now.pointer && rise === 1 && !turn.held) {
@@ -193,7 +195,7 @@ export default function Practice({ leetCode }) {
     if (state !== now.drawn) {
       now.drawn = state;
       model.current.draw({
-        shot, room, seconds, blocks: city, rise, turn: around, day, pointed: now.pointed,
+        shot, room, seconds, blocks: towers, rise, turn: around, day, pointed: now.pointed,
         ball: time > LANDED + 0.3 && time <= END ? place : null,
         plain: Math.max(1 - day, ramp(time, END - 0.12, END)),
       });
