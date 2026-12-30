@@ -217,3 +217,15 @@
     display: none;
   }
 }
+
+/* In a low window the button must not come down to the paddle. */
+@media (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1) and (min-height: 480px) and (max-height: 600px) {
+  .arcade-title .title {
+    font-size: 8.5svh;
+  }
+
+  .arcade-title p,
+  .arcade-title .action {
+    margin-top: 0.3rem;
+  }
+}

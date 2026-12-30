@@ -314,3 +314,9 @@
     margin-top: 0.7rem;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1) and (min-height: 480px) and (max-height: 600px) {
+  .search .project-stack {
+    display: none;
+  }
+}

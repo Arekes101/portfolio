@@ -162,9 +162,9 @@
   .city-room {
     position: absolute;
     top: calc(var(--nav) + 1rem);
-    right: calc(var(--edge) + 1rem);
+    right: calc(var(--edge) + 2.6rem); /* the names of the months reach a little further */
     bottom: 5rem;
-    left: 36%;
+    left: 35.5%;
     display: block;
     pointer-events: none;
   }
@@ -213,6 +213,13 @@
     top: calc(100% + 1.4rem);
     left: 0;
     width: min(33ch, 31vw);
+  }
+}
+
+/* A low window has no room for the names of the latest problems beside the ring. */
+@media (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1) and (min-height: 480px) and (max-height: 680px) {
+  .ready .practice-more p + p {
+    display: none;
   }
 }
 

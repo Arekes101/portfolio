@@ -301,7 +301,7 @@ button.skip {
   display: grid;
   gap: 0.35rem;
   justify-items: center;
-  width: min(100%, 11.4rem);
+  width: min(100%, 11.4rem, 12.8vw, 24svh); /* has to fit into the lens */
   padding: 0.4rem 0.3rem 1.8rem;
   font-size: clamp(0.8rem, min(0.98vw, 1.8svh), 1.2rem);
   line-height: 1.25;
@@ -464,6 +464,47 @@ button.skip {
 
   .back-page.low {
     transform: rotateY(180deg);
+  }
+}
+
+/* A tablet on its side has narrow columns. */
+@media (min-aspect-ratio: 1) and (max-width: 1100px) {
+  .story:nth-child(n + 3) h3 {
+    width: 68%;
+    font-size: 0.88rem;
+  }
+
+  .story:nth-child(n + 3) .picture {
+    width: 27%;
+  }
+
+  .story:nth-child(n + 3) .hours {
+    display: none;
+  }
+}
+
+/* A low window has room for two rows. */
+@media (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1) and (min-height: 480px) and (max-height: 680px) {
+  .front-page {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .story:nth-child(n + 5),
+  .learned p {
+    display: none;
+  }
+
+  .learned {
+    align-content: start;
+  }
+
+  .learned dl {
+    gap: min(0.4em, 0.7svh);
+  }
+
+  .weight {
+    height: 0.36em;
+    margin-top: 0;
   }
 }
 

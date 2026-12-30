@@ -177,10 +177,12 @@ export default function Practice({ leetCode }) {
     const k = smooth(rise);
     const day = smooth(ramp(time, RISE[0], RISE[0] + 0.5));
     const flat = { look: [0, 0, 0], azimuth: 0, elevation: 90, span: Math.min(page.width, page.height) / now.unit };
-    const city = { look: [0, 1.4, -ringOf(weeks)], azimuth: -16, elevation: portrait ? 36 : 33, span: portrait ? 34 : 28 };
+    const free = boxOf(view.current.querySelector('.city-room'));
+    const wide = (34 * free.height) / free.width; // the ring is wider than it looks tall
+    const city = { look: [0, 1.4, -ringOf(weeks)], azimuth: -16, elevation: portrait ? 36 : 33, span: portrait ? 34 : Math.max(28, wide) };
     // At the end you go down to the street, where the city is a skyline like the one that comes up in front of it.
     const shot = mixShots(mixShots(flat, city, k), { ...city, azimuth: 12, elevation: 5, span: city.span + 3 }, smooth(ramp(time, END - 0.1, LENGTH - 0.2)));
-    const room = mixRooms(page, boxOf(view.current.querySelector('.city-room')), k);
+    const room = mixRooms(page, free, k);
 
     if (now.pointer && rise === 1 && !turn.held) {
       const found = model.current.dayAt(now.pointer.x, now.pointer.y);

@@ -229,6 +229,17 @@ button {
   }
 }
 
+/* A low and wide window, like a browser with many toolbars on a small laptop. Every scene still has to fit into it. */
+@media (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1) and (min-height: 480px) and (max-height: 600px) {
+  body {
+    font-size: 0.9rem;
+  }
+
+  .view {
+    padding-bottom: 1.1rem;
+  }
+}
+
 @media not ((prefers-reduced-motion: no-preference) and (min-height: 480px)) {
   /* These lines tell where the travelling dot is now. */
   .narration {
